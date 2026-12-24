@@ -1,0 +1,37 @@
+# Google Flow Ads
+
+A Claude skill that takes a video ad from script to finished edit with Google Flow, ElevenLabs and CapCut, and corrects itself when something goes wrong.
+
+## What it does
+
+- Plans the ad shot by shot from your script, without changing your words
+- Writes prompts for Google Flow, starting from ones that worked on real ads
+- Checks every prompt against your script and against past mistakes
+- Checks finished clips: words, trim points, pauses, frames
+- Replaces the voice while keeping the lips matched
+- Times captions and builds the CapCut project
+- Covers 31 ad formats, budgets, and US and EU ad rules
+
+## How it improves
+
+Each take is logged. When one fails, Claude finds the cause, corrects the exact prompt, rule or step behind it, and records the lesson in `learning/lessons.md`. A self-test makes sure a new rule never rejects a prompt that already worked. `python scripts/learn.py stats` shows whether first-take success is going up.
+
+Learning is saved in files, so it happens where Claude can edit the installed skill, such as Claude Code. A copy uploaded to claude.ai uses the lessons but can't add new ones; replace it with a newer `.skill` file now and then.
+
+## Install
+
+**Claude Code:** put this folder at `~/.claude/skills/google-flow-ads`.
+
+**Claude app:** upload the `.skill` file where you manage your skills.
+
+Then say something like: "Here's my script. Plan the ad."
+
+The clip and voice tools need Python 3.10 or newer, ffmpeg, and `pip install numpy faster-whisper`. The CapCut tool is for CapCut on Windows.
+
+## Private information
+
+Brand details, the take log and ad results are kept in `~/.claude/google-flow-ads-data`, outside this folder. `python scripts/learn.py sync` refuses to export if it finds a private word, email address or key.
+
+## Status
+
+Two ads finished with this workflow in December 2026: a realistic host over B-roll, and a 3D character story. The other formats come from research and are marked as unproven. Nothing here is legal advice.
