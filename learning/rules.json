@@ -24,5 +24,6 @@
   {"id": "studio-name", "lesson": "L14", "kind": "any", "level": "error", "forbid": "\\b(pixar|disney|dreamworks|ghibli)\\b", "fix": "No studio names. Use: Stylized 3D animated feature-film render",
    "bad": "Pixar style kitchen", "good": "Stylized 3D animated feature-film render of a kitchen"},
   {"id": "end-frame-both", "lesson": "L06", "kind": "video", "level": "warn", "forbid": "\\bend frame\\b", "unless": "\\bstart frame\\b", "fix": "Name both frames, and make them close in subject, light and color, or the change between them looks fake",
-   "bad": "Zoom until it becomes the end frame.", "good": "Animate the attached start frame. Travel smoothly to the attached end frame."}
+   "bad": "Zoom until it becomes the end frame.", "good": "Animate the attached start frame. Travel smoothly to the attached end frame."},
+  {"id": "silent-background", "lesson": "L31", "kind": "video", "level": "error", "when": "\\b(woman|man|person) (is )?(behind|in bed behind)\\b", "require": "mouth closed", "fix": "Say what the person in the background does, and that their mouth stays closed, or they may speak the line", "bad": "Tom says: Hello. The woman behind him reads.", "good": "Tom says: Hello. The woman behind him keeps reading, mouth closed."}
 ]

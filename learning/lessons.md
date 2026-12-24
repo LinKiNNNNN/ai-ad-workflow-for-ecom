@@ -61,8 +61,9 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **What went wrong:** A small stick was drawn as big as a hand. In a moving shot the label read HOISTURIZING.
 - **Why:** The model has no idea of real size, and it redraws small letters in motion.
 - **Do this:** Attach a real photo of the product in a hand. State the size against fingers ("no longer than an index finger"). Keep the product still or rising slowly, label facing the lens, and say "Do not redraw, change or invent any text". Zoom in on the still and read every word before paying for the video. For full accuracy use real footage. Tiny errors on a fast shot can be left if the client agrees.
+- **If the size is still wrong:** asking in words did not shrink it enough. Paste a smaller cut-out of the product into the picture yourself, have the picture model repair only the blurry patches around it, then lay the real label back on. Pick one approved shot as the size guide and compare every product shot with it before paying for clips.
 - **Status:** proven for size, trial for lettering
-- **Learned:** 2026-12-24, both ads
+- **Learned:** 2026-12-24, all three ads
 
 ### L08. An on-screen face seems to say the voiceover
 - **Cause tags:** `mouth-moves`, `wrong-speaker`
@@ -104,6 +105,31 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **Status:** proven
 - **Learned:** 2026-12-23, ad 1
 
+### L29. Long picture prompts fail, and the same room never matches twice
+- **Cause tags:** `prompt-too-long`, `room-mismatch`
+- **What went wrong:** Picture prompts of about 2,400 characters errored every time in the Gemini app, and resending did nothing. Shots made separately had different beds, drawers and rugs, and a man too big for the bed.
+- **Why:** Most likely the length: versions under about 900 characters went through. Separate generations redraw the room.
+- **Do this:** Follow the "One-shot picture recipe" in `learning/proven-prompts.md`. One approved anchor shot per camera angle, then edits of it in the same chat. After one failure, find the cause and change the prompt. Never send the same prompt a second time.
+- **Status:** proven
+- **Learned:** 2026-12-24, ad 3
+
+### L30. Small label print is scrambled even when the big words are right
+- **Cause tags:** `label-warped`
+- **What went wrong:** Three good product shots had nonsense in the small lines.
+- **Why:** The model redraws small letters.
+- **Do this:** Don't regenerate. Lay the real label over the picture with `scripts/fixlabel.py`, free. Do it on every product shot before showing it, and keep one clean, front-on label picture in the brand file.
+- **In a moving clip:** `scripts/labellock.py` tracks the label and pastes the sharp one over it. Use it where the product is held still. Stop it (last argument, in seconds) before the product drops, turns or goes behind something: on a fast drop into a pocket the pasted label lagged and slid over the rim, and the client saw it. It fades out over 4 frames. Look at every frame around the stop.
+- **Status:** proven
+- **Learned:** 2026-12-24, ad 3, three pictures and six clips fixed
+
+### L31. Someone in the scene is missing from the background
+- **Cause tags:** `missing-person`
+- **What went wrong:** A husband talked to his wife in bed, but the bed behind him was empty in six pictures.
+- **Why:** Each prompt described only the speaker.
+- **Do this:** In the shot list, add a column "who else is in the room and what they are doing". Name them in the picture prompt. In the clip prompt say they keep doing it, mouth closed.
+- **Status:** proven for stills, trial for clips
+- **Learned:** 2026-12-24, ad 3
+
 ## Prompt basics
 
 ### L10. Too many words for the clip
@@ -143,8 +169,9 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **What went wrong:** A mascot bottle strutting along a foot was refused as third-party content. The prompt had no brand names.
 - **Why:** Unknown. Perhaps it resembled an existing character.
 - **Do this:** Never use studio or character names. If an original shot is refused, use the approved picture with a slow zoom, or animate it in another tool with the client's OK. Don't keep resending or reword it to get around the filter.
-- **Status:** trial
-- **Learned:** 2026-12-24, ad 2, 1 block
+- **Free way out that worked:** a moving close-up of the prop, cropped from the approved 2K picture with the speaker's mouth out of frame, and the line added as voice. Ad 3 had 3 of 16 clips refused with unbranded jars, while a near-identical shot passed, so plan for some refusals.
+- **Status:** proven for the close-up, cause still unknown
+- **Learned:** 2026-12-24, ad 2, 1 block; ad 3, 3 blocks
 
 ## Voice
 
@@ -171,6 +198,14 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **Do this:** Cut in measured silence, with about 0.05 s before the first sound. Then transcribe the finished voice track and compare it with the script.
 - **Status:** proven
 - **Learned:** 2026-12-24, ad 2
+
+### L32. A new line doesn't sound like the same person
+- **Cause tags:** `voice-mismatch`
+- **What went wrong:** A character's end line, made later with a "TV commercial" direction, used the same voice but did not sound like her other lines.
+- **Why:** The strong direction pushed her pitch to about 300 Hz, against about 245 in the rest of the ad.
+- **Do this:** In the same generation, give two of the character's existing lines first with their original direction, then the new line. Keep only the new line. Before showing it, compare its pitch range with her other lines. Use a strong direction only when a different read is wanted.
+- **Status:** proven
+- **Learned:** 2026-12-24, ad 3, 1 retake
 
 ### L28. The voice says a phrase twice
 - **Cause tags:** `repeated-words`, `wrong-words`
@@ -219,8 +254,9 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **What went wrong:** Poppins at size 14 looked about 30% smaller than the old font.
 - **Why:** Font sizes are not comparable between fonts.
 - **Do this:** Match by eye on a frame. Poppins Bold 17 equals Arial Black 14. Check that the longest caption fits.
+- **It came back in ad 3:** a very wide font ran off the screen in CapCut though the preview looked fine, because the preview guessed the scale. Measured in CapCut 10.1: one size unit is about 4.5 px of font size on a 720 px wide frame. Measure the longest line at that scale and keep it under about 80% of the width. Condensed bold fonts leave the most room.
 - **Status:** proven
-- **Learned:** 2026-12-23, ad 1
+- **Learned:** 2026-12-23, ad 1; 2026-12-24, ad 3
 
 ## Working in the browser
 

@@ -108,3 +108,48 @@ One continuous shot, no cuts. No added logos, no on-screen text.
 - **Settings:** Voice Design v4. It is a voice description, not a Flow prompt.
 
 `A [BACKGROUND] woman in her [AGE] with a natural [ACCENT] accent and cadence. Warm, rich, low and smooth voice with a slightly husky, soulful tone. She sounds calm, caring and confident, like [A SPECIFIC PERSON IN A SPECIFIC SITUATION]. Relaxed conversational rhythm, soft natural breaths, a gentle smile in her voice. Realistic everyday phone-video delivery, never exaggerated, not an announcer, not salesy. Perfect audio quality, close microphone, quiet room.`
+
+## One-shot picture recipe
+
+Use this order for a story in one place. It replaces guessing and rerunning.
+
+1. Load the brand's product kit: label picture, true size, room and characters. The user only has to say the product name.
+2. Group shots by camera angle. For each angle make one anchor shot with P11 and check it hard: hands, sizes, who is in the background, label.
+3. Make every other shot of that angle in the same chat with P12. The background comes back pixel for pixel, so small parts can also be moved between pictures for free.
+4. Lay the real label on every product shot with `scripts/fixlabel.py`.
+5. If one comes back wrong, name the cause, change the prompt, send once more. If it is a small fault, fix it on the computer instead.
+
+Different angles can run in separate chats at the same time.
+
+### P11. Anchor shot from reference pictures
+- **Result:** the versions that worked were about 600 to 900 characters. The same shots at about 2,400 characters errored.
+- **Settings:** Nano Banana 3 in the Gemini app, Create images, 9:16, 2K. Attach character, room and product, in that order.
+
+```text
+Use my 3 pictures to make one vertical 9:16 3D animated film still. Picture 1 is the man, picture 2 is the bedroom, picture 3 is the product. [WHO, WHERE, ONE POSE, ONE EXPRESSION]. [WHO ELSE IS IN THE ROOM AND WHAT THEY ARE DOING]. Copy the bedroom exactly: same bed, nightstand, lamp and window, and the man is a normal size next to the bed. He holds the product from picture 3, no longer than his index finger, label facing us, copied exactly. Warm lamp light. No other text.
+```
+
+### P12. Next shot from the one just made
+- **Result:** six shots with an identical room, man and light.
+- **Settings:** same chat as the anchor. Attach only a new object, if there is one.
+
+```text
+Make a new picture from the one you just made. Keep the same man, his size, the camera, the bedroom and the light exactly unchanged. Change only this: [ONE CHANGE]. Vertical 9:16, no text.
+```
+
+### P13. Short clip prompt when the start picture is already approved
+- **Result:** 13 of the 13 clips that generated were usable on the first take, talking and silent, 700 to 1,100 characters. The picture carries the look, so the words only carry one action. Shorter than P7 and P8; use it first for 3D stories.
+- **Settings:** Omni 1.2 Flash, 720p, one result. Talking: Ingredients with only the start picture. Silent: Frames, start frame only.
+
+```text
+No subtitles, no captions, no on-screen text.
+One continuous 4-second vertical 9:16 shot. Stylized 3D animated feature-film render, [LIGHT], [PLACE AND TIME].
+Begin exactly on the attached picture and keep its room, light, framing and characters.
+[NAME, AGE, HAIR, CLOTHES]. [ONE SMALL ACTION, STARTING AT ONCE]. [WHAT THE PERSON BEHIND KEEPS DOING], mouth closed.
+Camera locked off. Movement is small, smooth and natural.
+Voice: [AGE, PITCH, ATTITUDE].
+[NAME] says: [EXACT SCRIPT LINE]
+The lips match every word, clearly. Nobody else speaks.
+SFX: none. Ambient: quiet room. Music: none.
+No cuts. Faces, hands, clothes, objects and room stay the same from the first frame to the last. Nothing new appears.
+```
