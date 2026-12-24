@@ -1,0 +1,243 @@
+# Lessons
+
+What went wrong on real ads, why, and the fix. Read this before writing any prompt or edit plan.
+
+**Status:** `proven` means the fix was used and the next result was right. `trial` means it is a likely fix that has not been confirmed. `retired` means it no longer applies. How to add or change one: `learning/how-to-learn.md`.
+
+## Script and approval
+
+### L01. Copy the script word for word
+- **Cause tags:** `script-changed`
+- **What went wrong:** An ingredient line was swapped for what the product label said, and three words were dropped from another line. Both clips had to be paid for again.
+- **Why:** The wording was "improved" without asking.
+- **Do this:** Paste spoken lines from the approved script. If a line looks wrong, unprovable or different from the label, ask in one sentence and wait. Run `scripts/learn.py check` with `--script`.
+- **Status:** proven
+- **Learned:** 2026-12-22, ad 1, 2 paid retakes
+
+### L02. Spell a brand name the way it sounds, in the prompt only
+- **Cause tags:** `pronunciation`
+- **What went wrong:** The voice misread an unusual brand name, in Flow and again in ElevenLabs.
+- **Why:** The voice reads spelling, not intent.
+- **Do this:** Get the pronunciation before the first take. Write a phonetic spelling in the prompt, for example Aluna for ah-LOO-nah, and the real spelling in captions. If one read is still off, regenerate that line alone, not the whole voiceover.
+- **Status:** proven
+- **Learned:** 2026-12-22, both ads
+
+## Pictures and movement
+
+### L03. Threads or fibers on skin look like stitches
+- **Cause tags:** `looks-wrong-material`
+- **What went wrong:** Cotton threads snagging on a dry heel looked like the skin was sewn.
+- **Why:** Thin lines crossing skin read as sutures.
+- **Do this:** Show the effect on the fabric: the sheet drags and bunches slightly under the heel. Look at every body close-up as a stranger would.
+- **Status:** proven
+- **Learned:** 2026-12-22, ad 1, 1 paid retake
+
+### L04. A character changes shape during a camera move
+- **Cause tags:** `identity-drift`
+- **What went wrong:** A character that was the back of a foot turned into the front of a foot with toes when the camera tilted away and came back.
+- **Why:** Once the character leaves the frame or turns, the model redraws it from the word, not the picture.
+- **Do this:** Keep the character fully in frame, keep the camera locked, and let the other thing move. State what must stay visible ("he stays seen from behind, no toes, the crack lines stay"). To land on the next cut, end on the next clip's opening frame.
+- **Status:** proven
+- **Learned:** 2026-12-24, ad 2, 1 paid retake
+
+### L05. White liquid on skin can trip the safety filter
+- **Cause tags:** `blocked-liquid`
+- **What went wrong:** Two cartoon shots with white lotion splashing or dripping on a character were blocked as possible sexual content.
+- **Why:** Most likely the look of white liquid on bare skin. Both passed first time once the lotion was gone. Two similar shots did pass, so it is a risk, not a certainty.
+- **Do this:** Show the threat instead of the splash: a pump swings in and the character flinches. It was also the funnier shot. Don't resend a blocked prompt unchanged. Blocked clips were refunded.
+- **Status:** proven
+- **Learned:** 2026-12-24, ad 2, 2 blocks
+
+### L06. A zoom that turns one thing into another looks fake
+- **Cause tags:** `bad-transition`
+- **What went wrong:** A zoom from skin into a desert canyon was called trash by the client. The change in subject and color was too big.
+- **Why:** Start and end frames were too different, so the model faked the middle.
+- **Do this:** Push into a detail on the first picture (a crack), then cut on movement to the second picture at the same angle, scale and color. Match the color of both before joining. Do it in the edit, not with a paid morph.
+- **Status:** proven
+- **Learned:** 2026-12-24, ad 2
+
+### L07. The product comes out the wrong size or with wrong letters
+- **Cause tags:** `product-size`, `label-warped`
+- **What went wrong:** A small stick was drawn as big as a hand. In a moving shot the label read HOISTURIZING.
+- **Why:** The model has no idea of real size, and it redraws small letters in motion.
+- **Do this:** Attach a real photo of the product in a hand. State the size against fingers ("no longer than an index finger"). Keep the product still or rising slowly, label facing the lens, and say "Do not redraw, change or invent any text". Zoom in on the still and read every word before paying for the video. For full accuracy use real footage. Tiny errors on a fast shot can be left if the client agrees.
+- **Status:** proven for size, trial for lettering
+- **Learned:** 2026-12-24, both ads
+
+### L08. An on-screen face seems to say the voiceover
+- **Cause tags:** `mouth-moves`, `wrong-speaker`
+- **What went wrong:** A character's mouth opened during a narrator's line.
+- **Why:** The prompt did not say who is silent.
+- **Do this:** For voiceover shots write: Nobody speaks, mouths stay closed. Add the voiceover in the edit.
+- **Status:** trial
+- **Learned:** 2026-12-24, ad 2, kept as it was
+
+### L09. The last words play over closed lips
+- **Cause tags:** `lip-sync`
+- **What went wrong:** The prompt ended with the presenter closing her mouth, so the last sentence played over shut lips. It had to be hidden under a full-screen cutaway.
+- **Why:** The model followed the ending pose instead of the speech.
+- **Do this:** Never describe a closed mouth at the end. Write: Her lips form every word, and her mouth is moving whenever her voice is heard. The last word lands near the end of the shot. Every later take did.
+- **Status:** proven
+- **Learned:** 2026-12-22, ad 1
+
+### L15. Extra objects appear or vanish
+- **Cause tags:** `extra-object`
+- **What went wrong:** A second pair of sunglasses vanished mid-shot, and an extra sandal appeared on the floor.
+- **Why:** Small props are easy to duplicate when a hand or foot covers them.
+- **Do this:** State the count ("one pair of sunglasses, one sandal"). First try to fix it free: start the clip after the glitch, or cover the spot in the edit.
+- **Status:** proven for the free fix
+- **Learned:** 2026-12-24, ad 2
+
+### L16. Faces too small, or characters unreadable, on a phone
+- **Cause tags:** `framing`, `unreadable-character`
+- **What went wrong:** Eight of 20 opening pictures were too wide or unclear: tiny faces, drops that looked like ghosts, a leg standing out of a bed, a foot mascot that looked like a blob.
+- **Why:** The shot was planned as a scene, not as a phone screen.
+- **Do this:** Ask "would a stranger know what this is in half a second?" Fill the frame, eyes about a third down, lower third clear for captions. Fix pictures first; they cost 0 credits.
+- **Status:** proven
+- **Learned:** 2026-12-24, ad 2
+
+### L17. Product shots too vibrant
+- **Cause tags:** `color-too-strong`
+- **What went wrong:** Product shots looked oversaturated beside the presenter.
+- **Why:** Phone footage and generated clips have different color.
+- **Do this:** Raise exposure a little and lower vibrance and saturation until they sit beside the presenter. Compare them side by side.
+- **Status:** proven
+- **Learned:** 2026-12-23, ad 1
+
+## Prompt basics
+
+### L10. Too many words for the clip
+- **Cause tags:** `rushed-speech`, `cut-off-line`
+- **What went wrong:** Known risk, avoided so far by planning.
+- **Why:** The model squeezes or drops words.
+- **Do this:** About 3 words a second for a fast talker, 2.5 for a calm one. Add about 1 second to the clip for trimming. 24 words fit in 10 s, and 16 in 7 s.
+- **Status:** proven
+- **Learned:** 2026-12-22, both ads
+
+### L11. Things in the prompt get drawn as text
+- **Cause tags:** `burned-text`
+- **What went wrong:** Research warning. No clip had burned-in text with these rules in place.
+- **Why:** Quotes, hex codes and numbers look like something to write on screen.
+- **Do this:** Follow the text rules in `learning/rules.json`, which the prompt check enforces.
+- **Status:** proven
+- **Learned:** 2026-12-22, both ads
+
+### L12. Every prompt must stand alone
+- **Cause tags:** `missing-context`
+- **What went wrong:** Flow keeps nothing between generations.
+- **Why:** Each generation starts from only the prompt and the attachments.
+- **Do this:** Paste the full character, set and style text every time. Attach the approved opening frame alone when everyone is already in it; adding character sheets can put a second copy in the shot. Attach the same empty-room picture for every shot in a room.
+- **Status:** proven
+- **Learned:** 2026-12-22, both ads
+
+### L13. Say what is heard
+- **Cause tags:** `unwanted-sound`
+- **What went wrong:** Stray sounds appeared after the last word of two clips.
+- **Why:** Leftover seconds get filled.
+- **Do this:** State SFX, ambience and Music: none. Trim after the last word.
+- **Status:** proven
+- **Learned:** 2026-12-22, ad 1
+
+### L14. Blocked as third-party content
+- **Cause tags:** `blocked-third-party`
+- **What went wrong:** A mascot bottle strutting along a foot was refused as third-party content. The prompt had no brand names.
+- **Why:** Unknown. Perhaps it resembled an existing character.
+- **Do this:** Never use studio or character names. If an original shot is refused, use the approved picture with a slow zoom, or animate it in another tool with the client's OK. Don't keep resending or reword it to get around the filter.
+- **Status:** trial
+- **Learned:** 2026-12-24, ad 2, 1 block
+
+## Voice
+
+### L18. Robotic or wrong voice
+- **Cause tags:** `voice-robotic`, `voice-wrong`
+- **What went wrong:** Flow's voice was too high. Pitch-shifting it sounded robotic, and a stock effect sounded cheap.
+- **Why:** Pitch-shifting damages the voice.
+- **Do this:** Use Flow's voice as a timing guide only, then replace it in ElevenLabs. Steps in `references/voice.md`. Let the client pick the voice by ear from two tests on real lines.
+- **Status:** proven
+- **Learned:** 2026-12-23, both ads
+
+### L19. The new voice copies the old stop-start rhythm
+- **Cause tags:** `voice-pauses`
+- **What went wrong:** The offer sounded robotic even with a new voice.
+- **Why:** Voice Changer keeps the original timing, including Flow's odd pauses.
+- **Do this:** For key lines (the offer, the brand name), generate a fresh read from text, then cut the picture to it: use the take's mouth movements that match, and hide joins under a cutaway.
+- **Status:** proven
+- **Learned:** 2026-12-24, ad 2
+
+### L20. Words lose their first sound
+- **Cause tags:** `cut-too-tight`
+- **What went wrong:** "Watery" and "Glide" lost their first consonant.
+- **Why:** Cuts were placed at the speech recognizer's times, which run late.
+- **Do this:** Cut in measured silence, with about 0.05 s before the first sound. Then transcribe the finished voice track and compare it with the script.
+- **Status:** proven
+- **Learned:** 2026-12-24, ad 2
+
+### L28. The voice says a phrase twice
+- **Cause tags:** `repeated-words`, `wrong-words`
+- **What went wrong:** One take repeated three words mid-line. Another added a small "ah".
+- **Why:** The model fills spare time in the clip.
+- **Do this:** Run `scripts/check_clip.py` on every talking take. It compares the words with the script. Cut the repeat under a cutaway if it can be hidden; retake only a full-screen line.
+- **Status:** proven for the free fix
+- **Learned:** 2026-12-23, both ads
+
+## Edit
+
+### L21. Music too loud, or a hard switch between two songs
+- **Cause tags:** `music-loud`, `music-switch`
+- **What went wrong:** Music covered the voice. A slow piano stopped dead and a guitar burst in mid-song.
+- **Why:** Levels were set by numbers, and the second song started in its middle.
+- **Do this:** Start with music about 21 dB under the voice and go down before going up. One song is safest. If two: finish the first phrase, fade it out over about 2 s, start the second from its real beginning and let it build, and check that keys and tempo fit.
+- **Status:** proven
+- **Learned:** 2026-12-24, both ads
+
+### L22. A cut feels unnatural
+- **Cause tags:** `hard-cut`
+- **What went wrong:** A cut landed on the last syllable, and the next person appeared with half-shut eyes, already about to talk.
+- **Why:** There was no breath between two speakers in two places.
+- **Do this:** Hold the reaction for a few frames, bridge with something in the scene (a sun flare), and start the next clip on open eyes and a smile. Keep the music playing through the cut. About half a second is enough. Look at the exact frames on both sides of every cut.
+- **Status:** proven
+- **Learned:** 2026-12-24, ad 2
+
+### L23. Zooms do nothing in CapCut
+- **Cause tags:** `capcut-file`
+- **What went wrong:** Slow zooms written into the project file did not move.
+- **Why:** This version ignores UNIFORM_SCALE. It needs KFTypeScaleX and KFTypeScaleY.
+- **Do this:** Use `scripts/capcut.py`, which writes the right ones. Only edit with CapCut fully closed, back up first, then reopen and look at real frames.
+- **Status:** proven
+- **Learned:** 2026-12-24, ad 2, CapCut 10.1
+
+### L24. Clips sag in the middle
+- **Cause tags:** `pacing`
+- **What went wrong:** The first cut ran 54.7 s. The finished one ran 47.5 s with the same words.
+- **Why:** Dead air was left around lines, and the product shot was held for 4.2 s.
+- **Do this:** Time each shot to its line, cut silence over about 0.25 s, and punch in when a shot passes 3 to 4 s.
+- **Status:** proven
+- **Learned:** 2026-12-24, ad 2
+
+### L25. A new caption font looks smaller at the same size
+- **Cause tags:** `caption-style`
+- **What went wrong:** Poppins at size 14 looked about 30% smaller than the old font.
+- **Why:** Font sizes are not comparable between fonts.
+- **Do this:** Match by eye on a frame. Poppins Bold 17 equals Arial Black 14. Check that the longest caption fits.
+- **Status:** proven
+- **Learned:** 2026-12-23, ad 1
+
+## Working in the browser
+
+### L26. Credits wasted by a page that changed
+- **Cause tags:** `queue-mistake`
+- **What went wrong:** 21 credits went on one clip with the wrong line and one without its picture, because the page changed while clips were being queued. ElevenLabs settings also reset by themselves.
+- **Why:** The click happened without rechecking the form.
+- **Do this:** Before each paid click, read back four things from the page: the prompt's first and last words, the attached picture, length and resolution, and the credit price. See `references/browser.md`.
+- **Status:** proven
+- **Learned:** 2026-12-24, ad 2
+
+## Working with the client
+
+### L27. Change only what was asked
+- **Cause tags:** `unasked-change`
+- **What went wrong:** A size fix meant for one picture was spread to three, and a wrong guess at the cause of a hard edge started a repair nobody wanted.
+- **Why:** Fixing by assumption.
+- **Do this:** Fix the named item only. List other things you noticed as suggestions. If something looks wrong, check it is a fault and not the style of the reference.
+- **Status:** proven
+- **Learned:** 2026-12-24, both ads

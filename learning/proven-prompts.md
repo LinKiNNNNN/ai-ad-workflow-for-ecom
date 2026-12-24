@@ -1,0 +1,110 @@
+# Prompts that worked
+
+Real outputs the client accepted, on Omni 1.2 Flash at 720p and Nano Banana 3, December 2026. Copy the wording and fill the brackets in capitals. Change one thing at a time so you know what caused a difference.
+
+Each prompt lists what it proved. Add one only after a real accepted output: see `learning/how-to-learn.md`.
+
+### P1. Realistic presenter talking to camera
+- **Result:** 10 script lines, 12 takes. The two retakes were for changed script words, not picture quality. One take said a phrase twice (L28), cut in the edit. The very first clip had a closed-lips ending (L09), fixed in this wording.
+- **Settings:** Video, Ingredients, 9:16, 720p, one result, 4 to 9 s, 3 credits a second. Attach only the presenter's saved character, whose voice comes with it.
+- **Moods that worked:** matter-of-fact, one small sideways shake of the head / explaining, one small open-palm gesture at waist height / wry and amused, eyebrows lifting slightly / brighter, leaning in very slightly / calm and clear, small nods / playful and rhythmic, one small nod on each of the first four words / friendly and direct, a small nod on the last two words.
+
+```text
+No subtitles, no captions, no on-screen text. One continuous 6-second shot that looks like real vertical phone video from a recent flagship phone rear camera: crisp focus on her eyes, visible skin pores and fine flyaway hairs, natural skin tones, no beauty filter, no plastic smoothness. Host is the woman in the attached reference: [SAME FACE, HAIR, JEWELLERY AND CLOTHES, ITEM BY ITEM]. No name badge, no logos. She stands about one meter in front of a plain white wall, with the corner of a black picture frame at the upper right, slightly out of focus. Large soft window light from the left, gentle shadow on the right side of her face, natural catchlights in her eyes. Medium close-up, chest-up framing, eye level, phone locked off on a tripod, no camera movement. She looks straight into the lens and is [MOOD PLUS ONE SMALL GESTURE]. Her hands stay low and mostly out of frame, and she holds nothing. She is already speaking at the first moment of the shot. Dialogue: Host, [VOICE: ATTITUDE, PACE, ACCENT, AGE, PITCH], says: [EXACT SCRIPT LINE, 13 TO 18 WORDS] She says the line once, in full, in one flowing breath at about three words per second, with no silent gaps between sentences, and the last word lands near the end of the shot. Her lips form every word, and her mouth is moving whenever her voice is heard. No other voice, no voiceover. Audio: clean close phone microphone, quiet room tone. Music: none. Her face, hair and clothes stay the same throughout. No cuts. No on-screen text.
+```
+
+### P2. Presenter reference picture
+- **Result:** one picture kept the same face across ten clips.
+- **Settings:** Nano Banana, 0 credits. Save as a character with a voice.
+
+```text
+Create one realistic character reference photo on a plain light-grey background. No text, no logos. [PERSON: AGE, FACE SHAPE, EYES, HAIR, JEWELLERY], natural skin texture, wearing [PLAIN CLOTHES WITH COLOR]. No name badge, no logos. Front view, head and shoulders, relaxed friendly expression, hands not visible, soft daylight, looks like an ordinary phone photo.
+```
+
+### P3. Realistic cutaway still, then a short move
+- **Result:** make the still free, approve it, then animate. Six of seven animated cutaways were usable. The failed one had threads on skin (L03).
+- **Settings:** still in Nano Banana, then Video, Frames, start frame only, 4 s, 12 credits.
+
+```text
+Realistic close-up photo, vertical 9:16. [ONE SUBJECT DOING ONE THING, WITH PLAIN UNBRANDED PROPS]. Skin intact: no open cracks, no redness, no blood. Soft daylight. No text, no logos.
+```
+
+```text
+Clean 3D educational illustration, vertical 9:16, pale background, soft studio light. [ONE CROSS-SECTION WITH TWO OR THREE CLEAR LAYERS AND ONE EFFECT]. No text, no labels, no arrows.
+```
+
+### P4. 3D character sheet
+- **Result:** four characters stayed recognisable across 20 pictures. The first mascot design failed because nobody could tell what it was, so describe the real object first and the face second.
+- **Settings:** Nano Banana 3, 9:16, 0 credits.
+
+```text
+Create one vertical character sheet: one large front view, plus three small views ([THREE EXPRESSIONS OR ANGLES]). No text, no logos.
+Stylized 3D animated feature-film render. Appealing simplified shapes, slightly oversized heads, large expressive eyes with glossy catch-lights, wide expressive mouths. Soft subsurface glow on skin, subtle matte finish, believable fabric and skin texture. Soft global illumination, warm bounce light, warm cream and golden honey palette. Shallow depth of field, 35mm lens. Not photorealistic, not live action, not 2D. No recognizable existing characters.
+Character: [WHAT IT IS IN FIVE WORDS, THEN SHAPE, FACE, LIMBS, CLOTHES, COLORS]. Instantly readable as [THE REAL THING].
+Plain light-grey background, soft even light.
+```
+
+### P5. 3D opening frame for a phone screen
+- **Result:** all 20 opening frames were approved in the end. About half were redone, mostly for tighter framing, so the framing words below are now built in.
+- **Settings:** Nano Banana 3, 9:16, 2K, one result, 0 credits. Attach pictures in the numbered order.
+
+```text
+Create one vertical 9:16 image. No text, no logos. Stylized 3D animated feature-film render. Appealing simplified shapes, slightly oversized heads, large expressive eyes with glossy catch-lights, wide expressive mouths. Soft subsurface glow on skin, subtle matte finish, believable fabric and skin texture. Soft global illumination, warm bounce light, warm cream and golden honey palette. Shallow depth of field, 35mm lens. Not photorealistic, not live action, not 2D. No recognizable existing characters. Character sheets are only for looks: show each character once, never a sheet, grid or duplicate. [CHARACTER] is the one in image 1: [FULL LOOK]. Use the exact room, furniture and light from image 2. Tight framing: the characters are big and fill the picture for a phone screen. [SHOT SIZE AND ONE CLEAR POSE AND EXPRESSION]. Eyes about a third of the way down the frame, lower third uncluttered.
+```
+
+### P6. Product at its true size in a generated picture
+- **Result:** fixed a stick drawn as big as a hand.
+- **Settings:** Nano Banana 3, 0 credits. Image 1 is the picture to fix, images 2 and 3 are real photos of the product in a hand.
+
+```text
+Edit image 1 only. Images 2 and 3 are real photos of the real product, used only as a guide for its true size in a hand. Do not copy their hands, skin, background or photo style. Change one thing in image 1: make the [PRODUCT] much smaller, about [NUMBER] percent of its current size. It is no longer than an index finger and about [NUMBER] fingers wide. Scale the whole product down evenly and keep its proportions. Adjust the fingers so they hold it naturally. Keep everything else exactly the same. Do not add, change or invent any text.
+```
+
+### P7. 3D character talking to camera, from an approved frame
+- **Result:** in all five talking 3D shots the right mouth said the full line, including a 24-word offer in 10 s. One had a prop glitch (L15). One needed white lotion removed from the frame first (L05).
+- **Settings:** Video, Ingredients, 720p, 3 to 10 s. Attach only the approved opening frame, plus the saved voice.
+
+```text
+No subtitles, no captions, no on-screen text.
+One continuous 5-second vertical 9:16 shot. Stylized 3D animated feature-film render. Appealing simplified shapes, slightly oversized heads, large expressive eyes with glossy catch-lights, wide expressive mouths. Soft subsurface glow on skin, subtle matte finish, believable fabric and skin texture. Soft global illumination, warm bounce light, warm cream and golden honey palette. Shallow depth of field, 35mm lens. Not photorealistic, not live action, not 2D. No recognizable existing characters.
+The attached picture is the opening frame. Begin exactly on it and keep its set, light and framing.
+[SPEAKER AND ANY OTHER CHARACTER, FULL LOOK].
+[SPEAKER DOES ONE SMALL ACTION] and speaks to the lens at once. [THE OTHER CHARACTER] nods once and keeps his mouth closed. Camera locked off.
+Voice: [ATTITUDE, ACCENT, AGE, PITCH].
+Dialogue: [SPEAKER] says: [EXACT SCRIPT LINE]
+SFX: [ONE SOUND]. Ambient: [ROOM TONE]. Music: none.
+One continuous shot, no cuts. Apart from the change described above, faces, bodies, clothes and set stay the same. No added logos, no on-screen text.
+```
+
+### P8. 3D silent action under a voiceover
+- **Result:** the workhorse for story shots.
+- **Settings:** Video, Frames, start frame only, 720p, 3 to 4 s, 9 to 12 credits.
+
+```text
+No subtitles, no captions, no on-screen text.
+One continuous 4-second vertical 9:16 shot. Stylized 3D animated feature-film render. Appealing simplified shapes, slightly oversized heads, large expressive eyes with glossy catch-lights, wide expressive mouths. Soft subsurface glow on skin, subtle matte finish, believable fabric and skin texture. Soft global illumination, warm bounce light, warm cream and golden honey palette. Shallow depth of field, 35mm lens. Not photorealistic, not live action, not 2D. No recognizable existing characters.
+Animate the attached start frame. Keep its set, light, framing and characters.
+[ONE ACTION WITH A CLEAR END]. The character stays fully in frame and keeps the same shape. Camera locked off.
+SFX: [ONE OR TWO SOUNDS]. Ambient: [ROOM TONE]. Music: none. Nobody speaks, mouths stay closed.
+One continuous shot, no cuts. Apart from the change described above, faces, bodies, clothes and set stay the same. No added logos, no on-screen text.
+```
+
+### P9. Product reveal
+- **Result:** shape and position held for the whole shot. One label letter came out wrong, so check the label up close.
+- **Settings:** Video, Frames, start frame only, 720p, 5 s, 15 credits.
+
+```text
+No subtitles, no captions, no on-screen text.
+One continuous 5-second vertical 9:16 shot. Stylized 3D animated feature-film render. Appealing simplified shapes, slightly oversized heads, large expressive eyes with glossy catch-lights, wide expressive mouths. Soft subsurface glow on skin, subtle matte finish, believable fabric and skin texture. Soft global illumination, warm bounce light, warm cream and golden honey palette. Shallow depth of field, 35mm lens. Not photorealistic, not live action, not 2D. No recognizable existing characters.
+Animate the attached start frame. Keep its set, light, framing and characters.
+The [PRODUCT] stays upright and perfectly still in shape while it rises slowly and slightly. The [INGREDIENT] flows in a slow circle behind it and never touches or covers the label. Golden light blooms from behind. Camera: very slow push-in. The label stays sharp, unchanged and facing the lens.
+SFX: a warm shimmer. Music: none. Nobody speaks.
+Every product label stays exactly as in the opening frame. Do not redraw, change or invent any text.
+One continuous shot, no cuts. No added logos, no on-screen text.
+```
+
+### P10. ElevenLabs Voice Design
+- **Result:** the client picked it from the first set of options.
+- **Settings:** Voice Design v4. It is a voice description, not a Flow prompt.
+
+`A [BACKGROUND] woman in her [AGE] with a natural [ACCENT] accent and cadence. Warm, rich, low and smooth voice with a slightly husky, soulful tone. She sounds calm, caring and confident, like [A SPECIFIC PERSON IN A SPECIFIC SITUATION]. Relaxed conversational rhythm, soft natural breaths, a gentle smile in her voice. Realistic everyday phone-video delivery, never exaggerated, not an announcer, not salesy. Perfect audio quality, close microphone, quiet room.`
