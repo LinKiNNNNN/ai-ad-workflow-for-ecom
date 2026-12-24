@@ -37,3 +37,7 @@ Brand details, the take log and ad results are kept in `~/.claude/google-flow-ad
 Two ads finished with this workflow in December 2026: a realistic host over B-roll, and a 3D character story. The other formats come from research and are marked as unproven. Nothing here is legal advice.
 
 Not affiliated with Google, ElevenLabs or CapCut.
+
+## License
+
+Free to use, change and share under the [MIT license](LICENSE).
