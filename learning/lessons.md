@@ -18,7 +18,7 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **Cause tags:** `pronunciation`
 - **What went wrong:** The voice misread an unusual brand name, in Flow and again in ElevenLabs.
 - **Why:** The voice reads spelling, not intent.
-- **Do this:** Get the pronunciation before the first take. Write a phonetic spelling in the prompt, for example Aluna for ah-LOO-nah, and the real spelling in captions. If one read is still off, regenerate that line alone, not the whole voiceover.
+- **Do this:** Get the pronunciation before the first take. Write a phonetic spelling in the prompt, for example Blendee for a brand written Blndi, and the real spelling in captions. If one read is still off, regenerate that line alone, not the whole voiceover.
 - **Status:** proven
 - **Learned:** 2026-12-22, both ads
 

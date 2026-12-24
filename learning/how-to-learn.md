@@ -46,9 +46,9 @@ Results matter more than taste. When the user shares numbers, or a connected ads
 1. `python scripts/learn.py stats` shows first-take pass rate, wasted credits, and lessons that failed again. Use it to say honestly whether the skill is improving.
 2. Update the measured costs in `references/budget.md`.
 3. `python scripts/learn.py sync` tests everything, stops if private words are found, then updates the folder for GitHub and rebuilds the `.skill` file.
-4. Tell the user what changed. Upload to GitHub only when they ask.
+4. Tell the user what changed. If they keep the skill on GitHub, first argue against each change: what real result shows it helped, and could it hurt another ad? Undo what fails. Then ask at the end of every ad: "Want me to put these improvements on your GitHub?" Upload only after a yes, and only the files that changed.
 
-To upload without git, open `github.com/OWNER/REPO/upload/main/FOLDER` in the user's browser for each changed folder, add that folder's files, and commit. Files with the same name are replaced. Check the repo is still private if the user wanted that.
+To upload without git, open `github.com/OWNER/REPO/upload/main/FOLDER` in the user's browser for each changed folder, add that folder's files, wait until every file is listed, and only then commit. Commit too early and nothing is saved, so open the folder afterwards and count the files. Files with the same name are replaced. Check the repo is still private if the user wanted that.
 
 ## Where learning works
 
