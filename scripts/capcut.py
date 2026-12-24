@@ -14,7 +14,9 @@ copied so the new project matches the installed CapCut version. build never over
 edit.json: {"shots": [{"file": "a.mp4", "in": 0.2, "len": 2.6, "zoom": 1.0, "volume": 0}],
             "overlays": [{"file": "b.png", "at": 4.0, "len": 1.2, "scale": 1, "x": 0.5, "y": 0.5}],
             "voice": "voice.wav", "sfx": "sfx.wav", "music": "music.wav", "music_db": -21, "music_fade": 2,
-            "captions": "captions.json", "caption_size": 17, "caption_big": 22, "caption_color": "E46A34", "caption_y": 0.706}
+            "captions": "captions.json", "caption_size": 17, "caption_big": 22, "caption_color": "E46A34", "caption_y": 0.706,
+            "caption_base": "FFFFFF", "caption_stroke": "1E1208", "caption_font": "C:/Windows/Fonts/x.ttf"}   (last three optional;
+            a "color" on a caption in captions.json wins, for one colour per speaker)
 Times are seconds. x and y are the centre as a share of the frame from the top left.
 """
 import argparse, copy, datetime, json, os, shutil, subprocess, sys, time, uuid
@@ -261,12 +263,17 @@ def cmd_build(a):
     print(f"built {a.name!r}: {tot / 1e6:.2f} s, {len(main_t['segments'])} shots, {sum(len(l['t']['segments']) for l in lanes)} overlays. Open it in CapCut and check real frames.")
 
 
-def styled(base, text, word, size, color):
+def styled(base, text, word, size, color, plain=(1, 1, 1), font=None, stroke=None):
     W, pos, out = text.split(" "), 0, []
     for k, w in enumerate(W):
         q = copy.deepcopy(base)
         q["size"] = size
-        q["fill"]["content"]["solid"]["color"] = color if k == word else [1, 1, 1]
+        q["fill"]["content"]["solid"]["color"] = color if k == word else list(plain)
+        if font:
+            q["font"] = {"path": font, "id": ""}
+        if stroke:
+            for x in q.get("strokes", []):
+                x["content"]["solid"]["color"] = stroke
         end = pos + len(w) + (k < len(W) - 1)
         q["range"] = [pos, end]
         out.append(q)
@@ -282,7 +289,9 @@ def caption_track(d, I, tt, tseg, caps, e):
     for i, c in enumerate(caps):
         size = e.get("caption_big", 22) if c.get("big") else e.get("caption_size", 17)
         m = copy.deepcopy(m0)
-        m.update(id=uid(), content=styled(sty, c["text"], c["word"], size, rgb(e.get("caption_color", "FFC82D"))), font_size=float(size))
+        m.update(id=uid(), content=styled(sty, c["text"], c["word"], size, rgb(c.get("color") or e.get("caption_color", "FFC82D")), rgb(e.get("caption_base", "FFFFFF")), e.get("caption_font"), rgb(e["caption_stroke"]) if e.get("caption_stroke") else None), font_size=float(size))
+        if e.get("caption_font"):
+            m.update(font_path=e["caption_font"], font_id="", font_resource_id="", font_name="", font_title="none", fonts=[])
         d["materials"].setdefault("texts", []).append(m)
         s = clone(d, tseg, I)
         L = us(c["f1"]) - us(c["f0"])
