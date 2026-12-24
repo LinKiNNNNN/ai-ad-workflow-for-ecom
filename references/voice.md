@@ -12,7 +12,7 @@ Flow's own voices drift between clips and can sound off, so use them for lip mov
 
 ## Steps
 
-1. **Choose the voice.** Voice Design with P10 in `learning/proven-prompts.md`, or a library voice. Make short tests on two of the ad's real lines and let the client pick by ear. Get the exact voice name.
+1. **Choose the voice.** Voice Design with P10 in `learning/proven-prompts.md`, or a library voice. Make short tests on two of the ad's real lines and let the client pick by ear. Get the exact voice name. If the client can use the voice site, open its library for them and let them preview there first: paid test takes nobody asked for waste credits. Read the voice's label against the character and say so before generating when it clashes (a voice tagged seductive made a dry wife sound wrong, ad 3).
 2. **Prepare one file.** Put every on-camera line in one WAV at its exact place in the ad, or all lines of one speaker in a row. One generation costs less effort and keeps one tone. Different characters go in different files.
 3. **Voice Changer settings that kept the lips matched:** accent at the voice's own 100%, melody 75%, cadence 0%, expressive off, background-noise removal off. Settings and voice filters can reset by themselves, so read them back before each paid click.
 4. **Text to Speech:** paste the script word for word, with the phonetic spelling only for the brand name. One generation can return two takes for one charge; keep both.

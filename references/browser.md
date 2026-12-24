@@ -11,7 +11,7 @@ Use this when the user asks Claude to generate, not only plan. Work in the brows
 ## One paid clip
 
 1. Set the mode, model, length, 9:16, 720p and one result.
-2. Attach the picture and wait until its thumbnail shows.
+2. Attach the picture and wait until its thumbnail shows. In Flow's picker, search the picture by name: the list re-sorts itself, and picking by position chose the wrong one.
 3. Paste the prompt.
 4. Read back from the page: the first and last words of the prompt, the attached picture, the length and resolution, and the credit price. If any is wrong, fix it before clicking. Skipping this wasted 21 credits (L26).
 5. Generate. Confirm that one new item appeared with the right prompt before queuing the next.

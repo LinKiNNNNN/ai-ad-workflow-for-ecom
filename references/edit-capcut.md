@@ -13,8 +13,9 @@ The scripts do the assembly; the client watches, listens and exports. Tested on 
 
 ## Rules for the project files
 
-- The builder follows the same steps that made both finished ads, but this general version has only been checked at file level. After the first build, open the project before doing more, then delete this line.
-- Close CapCut fully before changing a file. It can take 40 s to quit. If it is open, ask the user to save and close it; never force it.
+- The builder's output opened and played correctly in CapCut 10.1 (ad 3: 22 shots, 85 captions, 5 overlays, 3 sound tracks).
+- Caption starts can land up to 0.4 s before the word, over the previous shot. Move each group's start to where the voice begins and never before its own shot.
+- Close CapCut fully before changing a file. It can take 40 s to quit. If it is open, ask the user to save and close it. If it still runs in the background after they closed it, ask before ending it; never force it on your own.
 - The scripts back up first and update every copy of the project that CapCut keeps. Editing one copy alone gets undone.
 - CapCut locks clips made with its own AI tools. They only work inside that project, so don't delete or move them.
 - Cutouts (background removed) are easiest inside CapCut: select the clip, then Remove background, Auto. A cropped edge at the side of the screen is normal in this style.
@@ -24,12 +25,18 @@ The scripts do the assembly; the client watches, listens and exports. Tested on 
 | Element | What worked |
 |---|---|
 | Captions | One to three words at a time, white with a black outline, spoken word in the brand's bright color. Heavy font. Poppins Bold 17, big words 22 to 24 |
+| Caption variety | Change the font and colors for each ad so they don't all look the same. With two speakers, give each their own color. Prices read best in money green |
 | Caption height | About 70% down for a corner-host ad, 64% for full-screen 3D. Move them off faces and labels |
 | Corner host | Left edge on the screen edge, 38% of the width, hair at about 46% down, bottom at about 91% |
 | Hook banner | First 0 to 4 s, 12 to 24% down, about 80% wide |
 | Stills | Slow zoom of about 5%, never frozen |
 | Product name | Punch in on the label as the name is said |
 | Match | Bring product shots down in vibrance and up slightly in exposure so they sit beside the host |
+
+## Transitions
+
+- Choose one kind per moment, not a different one at every cut. In ad 3: quick pans between fast question-and-answer shots, soft dissolves of 8 to 10 frames when time passes, plain cuts for the rest, and a slow push on every shot.
+- A cut works best on movement, or when both sides share the same angle, light and color.
 
 ## Pace
 
