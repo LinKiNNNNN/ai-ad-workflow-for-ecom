@@ -20,7 +20,7 @@ Take an ad from script to finished edit, and get better at it every time. Do as 
 | 1. Script | Keep it word for word. List claims that need proof, unclear pronunciation, and lines that conflict with the label, then ask once | `references/compliance.md` for health, beauty, drug, food or finance products, AI people or testimonials |
 | 2. Reference ad | Measure cuts, framing, captions and pace. Copy the craft, not the people or characters | |
 | 3. Plan | Shot list with time, line, picture, mode, seconds, credits. Argue against your own first ideas and show what changed | One recipe below, `references/recipe-rules.md`, `references/templates.md` |
-| 4. Pictures | Presenter or characters, empty rooms, product, then every opening frame. Free. Get the storyboard approved | `learning/proven-prompts.md` |
+| 4. Pictures | Presenter or characters, empty rooms, product, then every opening frame. Free. Follow the one-shot picture recipe. Get the storyboard approved | `learning/proven-prompts.md` |
 | 5. Prompts | Write them, then run the check below | |
 | 6. Clips | Test the two hardest shots, then the rest | `references/browser.md` |
 | 7. Check | Words, trim points and frames for every clip | `references/qa.md` |
@@ -46,6 +46,8 @@ A client saying something looks off counts as a failure even when every check pa
 
 ## Rules from the client
 
+- **Get it right on the first take.** Check the prompt against the picture it uses before sending. If a take fails, find the cause and change the prompt before the one retake. Never rerun the same prompt.
+- **The product name is enough.** When the user names a product, load its kit from the brand file (label, true size, pictures) and use it in every shot without asking.
 - **Never change the script** without asking. Not a word, not an ingredient. If something seems wrong, ask in one sentence.
 - **Change only what was asked.** Offer other ideas separately.
 - **Make one thing, show it, continue on a yes**, unless they say to queue everything.
@@ -95,6 +97,8 @@ All need Python. Clip and voice tools also need ffmpeg and faster-whisper. Run a
 | `scripts/learn.py` | Checks prompts, logs takes and ad results, shows progress, tests the skill, updates the GitHub folder |
 | `scripts/check_clip.py` | Compares a clip's words with the script, gives trim points and pauses, saves a sheet of frames |
 | `scripts/compare_voice.py` | Checks that a new voice still matches the lips |
+| `scripts/fixlabel.py` | Lays the real product label over a generated picture (needs opencv-python) |
+| `scripts/labellock.py` | Keeps the sharp label on the product while a clip moves (needs opencv-python) |
 | `scripts/captions.py` | Times word-by-word captions with the script's exact words |
 | `scripts/capcut.py` | Lists, inspects, builds and adjusts CapCut projects |
 
