@@ -1,0 +1,49 @@
+# Editing in CapCut
+
+The scripts do the assembly; the client watches, listens and exports. Tested on CapCut 10.1 for Windows. On a Mac or without CapCut, hand over the same edit list to follow by hand.
+
+## Order of work
+
+1. **Cut list.** For each shot: file, start inside the clip, length, line. Take the start and end from `python scripts/check_clip.py`. Time each shot to its line and cut pauses over about 0.25 s.
+2. **Sound.** Finish the voice first (`references/voice.md`). Then effects on real actions, then music.
+3. **Captions.** `python scripts/captions.py voice.wav captions.txt captions.json` with the script's exact words.
+4. **Build.** Write `edit.json` (format at the top of `scripts/capcut.py`) and run `python scripts/capcut.py build edit.json --template "An existing project" --name "New name"`.
+5. **Look.** Open it, then check a frame from every shot, both sides of every cut, the longest caption, and the last second.
+6. **Client review.** Ask them to play it once with sound. Log each comment as a lesson.
+
+## Rules for the project files
+
+- The builder follows the same steps that made both finished ads, but this general version has only been checked at file level. After the first build, open the project before doing more, then delete this line.
+- Close CapCut fully before changing a file. It can take 40 s to quit. If it is open, ask the user to save and close it; never force it.
+- The scripts back up first and update every copy of the project that CapCut keeps. Editing one copy alone gets undone.
+- CapCut locks clips made with its own AI tools. They only work inside that project, so don't delete or move them.
+- Cutouts (background removed) are easiest inside CapCut: select the clip, then Remove background, Auto. A cropped edge at the side of the screen is normal in this style.
+
+## Look
+
+| Element | What worked |
+|---|---|
+| Captions | One to three words at a time, white with a black outline, spoken word in the brand's bright color. Heavy font. Poppins Bold 17, big words 22 to 24 |
+| Caption height | About 70% down for a corner-host ad, 64% for full-screen 3D. Move them off faces and labels |
+| Corner host | Left edge on the screen edge, 38% of the width, hair at about 46% down, bottom at about 91% |
+| Hook banner | First 0 to 4 s, 12 to 24% down, about 80% wide |
+| Stills | Slow zoom of about 5%, never frozen |
+| Product name | Punch in on the label as the name is said |
+| Match | Bring product shots down in vibrance and up slightly in exposure so they sit beside the host |
+
+## Pace
+
+A finished ad of 47 to 53 s had 19 to 30 shots, each 1 to 4 s. No single view should hold for more than about 5 s without a punch-in. Start on movement in the first frame.
+
+## Music
+
+- Use tracks marked for commercial use on every platform where the ad will run. In CapCut's library, the Commercial filter, and check each track's platforms. Some are only cleared for CapCut and TikTok.
+- Start about 21 dB under the voice. Clients asked for quieter both times.
+- One song is safest. Line up its natural lift with the product reveal.
+- Fades: about 0.5 s in and 2 s out.
+
+## Export settings to give the client
+
+1080p, higher bitrate, H.264, MP4, 30 fps, SDR Rec.709. No AI upscale or smooth motion. 2K and 4K add nothing when the clips are 720p.
+
+Leave the export to the client unless they ask.

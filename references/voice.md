@@ -1,0 +1,28 @@
+# Voice
+
+Flow's own voices drift between clips and can sound off, so use them for lip movement and timing, then replace them. Checked in ElevenLabs in December 2026.
+
+## Which way to replace a voice
+
+| Line | Method | Why |
+|---|---|---|
+| On camera, good rhythm | Voice Changer on the clip's sound | Keeps the timing, so the lips still match |
+| Voiceover, nobody talking on screen | Text to Speech, one read of the whole voiceover | Same tone all through, natural pauses |
+| Offer, brand name, or any line that sounds stop-start | Fresh Text to Speech, then cut the picture to it | Voice Changer copies the bad pauses (L19) |
+
+## Steps
+
+1. **Choose the voice.** Voice Design with P10 in `learning/proven-prompts.md`, or a library voice. Make short tests on two of the ad's real lines and let the client pick by ear. Get the exact voice name.
+2. **Prepare one file.** Put every on-camera line in one WAV at its exact place in the ad, or all lines of one speaker in a row. One generation costs less effort and keeps one tone. Different characters go in different files.
+3. **Voice Changer settings that kept the lips matched:** accent at the voice's own 100%, melody 75%, cadence 0%, expressive off, background-noise removal off. Settings and voice filters can reset by themselves, so read them back before each paid click.
+4. **Text to Speech:** paste the script word for word, with the phonetic spelling only for the brand name. One generation can return two takes for one charge; keep both.
+5. **Check:** `python scripts/compare_voice.py original.wav new.mp3`. A steady delay of about 30 ms is normal; trim it off the start. A delay that varies means the lips will drift. All words must match.
+6. **Assemble:** cut in real silence, keep about 0.05 s before the first sound (L20), and match loudness between speakers. About -15 LUFS with peaks under -1.5 dB worked.
+7. **Check the finished track** against the script with `python scripts/check_clip.py`, or build captions from it, which reports any different word.
+8. Mute the sound of every clip, except effects you want to keep.
+
+Claude can measure timing, words and pitch but can't judge tone. Say so, and ask the client to listen once.
+
+## Rights
+
+A voice needs a plan that allows commercial use. In December 2026 ElevenLabs' free plan did not include it, and Starter upwards did. Ask what plan the client is on before the ad runs. Never clone a real person's voice without their written consent.
