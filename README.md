@@ -1,6 +1,6 @@
-# Google Flow Ads
+# AI Ad Workflow for Every Type of E-com Ad
 
-A Claude skill that takes a video ad from script to finished edit with Google Flow, ElevenLabs and CapCut, and corrects itself when something goes wrong.
+A Google Flow AI video workflow, packed as a Claude skill. It takes a video ad from script to finished edit with Google Flow, ElevenLabs and CapCut, and corrects itself when something goes wrong.
 
 ## What it does
 
@@ -20,7 +20,7 @@ Learning is saved in files, so it happens where Claude can edit the installed sk
 
 ## Install
 
-**Claude Code:** put this folder at `~/.claude/skills/google-flow-ads`.
+**Claude Code:** put this folder at `~/.claude/skills/ai-ad-workflow-for-ecom`.
 
 **Claude app:** upload the `.skill` file where you manage your skills.
 
@@ -35,3 +35,5 @@ Brand details, the take log and ad results are kept in `~/.claude/google-flow-ad
 ## Status
 
 Two ads finished with this workflow in December 2026: a realistic host over B-roll, and a 3D character story. The other formats come from research and are marked as unproven. Nothing here is legal advice.
+
+Not affiliated with Google, ElevenLabs or CapCut.

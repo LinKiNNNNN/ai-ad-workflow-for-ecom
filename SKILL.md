@@ -1,9 +1,9 @@
 ---
-name: google-flow-ads
+name: ai-ad-workflow-for-ecom
 description: Self-improving system for making AI video ads end to end with Google Flow (Gemini Omni Flash, Veo, Nano Banana), ElevenLabs and CapCut. Turns a script, product or reference ad into a shot plan, copy-paste prompts, storyboard, generated clips, clip checks, voice replacement, captions, music and a built CapCut project, with credit budget and US/EU ad compliance. Learns from every take and correction, fixing the exact prompt or rule that caused a mistake. Covers 31 formats including UGC host, 3D Pixar-style story, talking body part or product, cartoon doctor, podcast, claymation, anime, jingle, founder, demo, unboxing and app or sale promos. Use whenever the user wants an AI ad, video ad, UGC or animated ad, ad prompts, a new ad script planned, or a fix to a Flow clip, ad voice or ad edit, even if they don't mention Flow, and whenever they say a generated clip or ad looks or sounds wrong. For non-ad films use google-flow-scripting instead.
 ---
 
-# Google Flow Ads
+# AI Ad Workflow for Every Type of E-com Ad
 
 Take an ad from script to finished edit, and get better at it every time. Do as much of the work as the available tools allow. The user should only have to give the script, approve, click anything legal or paid for, and listen.
 
