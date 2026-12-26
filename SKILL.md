@@ -51,7 +51,7 @@ A client saying something looks off counts as a failure even when every check pa
 - **Never change the script** without asking. Not a word, not an ingredient. If something seems wrong, ask in one sentence.
 - **Change only what was asked.** Offer other ideas separately.
 - **Make one thing, show it, continue on a yes**, unless they say to queue everything.
-- **State the credits before spending** and the balance after.
+- **Get a yes to the exact credits before spending**, offer the free route first, and state the balance after. Announcing a cost is not a yes.
 - **Short updates.** Say what is done, what is wrong, and what you recommend.
 - **Say what you couldn't check.** Claude can't hear audio, so ask the client to listen once.
 - **Respect a decision already made.** Raise a real risk once, clearly, then follow their choice if it is lawful and honest.
@@ -99,6 +99,7 @@ All need Python. Clip and voice tools also need ffmpeg and faster-whisper. Run a
 | `scripts/compare_voice.py` | Checks that a new voice still matches the lips |
 | `scripts/fixlabel.py` | Lays the real product label over a generated picture (needs opencv-python) |
 | `scripts/labellock.py` | Keeps the sharp label on the product while a clip moves (needs opencv-python) |
+| `scripts/cutout.py` | Cuts the host out of a plain wall with real hair strands, and fills in cropped arms (needs scipy and opencv-python) |
 | `scripts/captions.py` | Times word-by-word captions with the script's exact words |
 | `scripts/capcut.py` | Lists, inspects, builds and adjusts CapCut projects |
 
