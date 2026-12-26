@@ -268,6 +268,14 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **Status:** proven
 - **Learned:** 2026-12-24, ad 2
 
+### L33. Select-all and Delete can bin the whole project
+- **Cause tags:** `queue-mistake`
+- **What went wrong:** Ctrl+A and Delete were meant to clear a text box, but the page had gone back to the project, so five pictures went to the bin. A check right after still listed them.
+- **Why:** In Flow's project view those keys select and bin every item, and the list on screen updates late.
+- **Do this:** Clear a prompt with its own X button. Before any key press, check the page address. If items go missing, open the bin and use Restore all.
+- **Status:** proven for the restore
+- **Learned:** 2026-12-26, Variation 1 remake
+
 ## Working with the client
 
 ### L27. Change only what was asked
@@ -277,3 +285,39 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **Do this:** Fix the named item only. List other things you noticed as suggestions. If something looks wrong, check it is a fault and not the style of the reference.
 - **Status:** proven
 - **Learned:** 2026-12-24, both ads
+
+### L34. Voice Changer can swap a consonant
+
+- **Cause tags:** `voice`
+- **What went wrong:** The new voice said "sailing" where the clip said "failing", with perfect timing.
+- **Why:** The hiss of an f can be rebuilt as an s when the pitch drops a lot.
+- **Do this:** Treat every "changed" word from compare_voice.py as real until two recognizer models agree. Redo only that line, twice in one file, and splice it in at the same time.
+- **Status:** proven
+- **Learned:** 2026-12-26, male doctor ad
+
+### L35. Product stills look pasted on and too orange in CapCut
+
+- **Cause tags:** `edit`
+- **What went wrong:** Three sticks pasted on an empty table looked like a cutout, and the client called the color too saturated twice.
+- **Why:** There was no real contact light. CapCut also drew the project's pictures darker and stronger in color than the files, in the preview and the export.
+- **Do this:** Use one real product photo of the whole group and extend its plain wall to 9:16. For a pop-up, make the clear plastic see-through. Compare the picture file with the CapCut frame, and correct the picture for the shift before showing it.
+- **Status:** proven
+- **Learned:** 2026-12-26, male doctor ad
+
+### L36. The corner host's hair and arms look badly cut out
+
+- **Cause tags:** `cutout`
+- **What went wrong:** The client called the masking very poor. Bits of wall stayed in the hair, and in close-up clips his arm ended in a straight line in the middle of the screen.
+- **Why:** The first cutout was a hard shape that was only blurred. In the close-ups the clip's own frame had cropped his arm, and that side faced the middle of the screen. Whole-video checks were too small to show either fault.
+- **Do this:** Use `python scripts/cutout.py` with `--body` and a wider clip of the same person and pose. Before showing the edit, zoom in on the hair, both arms and the waist over a dark and a bright background, once per cutout. When writing prompts, ask for corner-host clips wide enough to show both elbows.
+- **Status:** trial
+- **Learned:** 2026-12-26, male doctor ad. The exports looked clean in close-up checks; the client hasn't confirmed them yet
+
+### L37. Paid credits spent on something with a free route
+
+- **Cause tags:** `unapproved-spend`
+- **What went wrong:** Music was generated for 1,800 voice credits after only announcing the price, not getting a yes.
+- **Why:** Naming a cost was treated as permission, and the free CapCut library wasn't offered first.
+- **Do this:** Offer the free route first. If paid is better, state the cost and wait for a clear yes to that amount.
+- **Status:** proven
+- **Learned:** 2026-12-26, male doctor ad
