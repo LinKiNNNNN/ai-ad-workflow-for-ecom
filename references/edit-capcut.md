@@ -18,7 +18,10 @@ The scripts do the assembly; the client watches, listens and exports. Tested on 
 - Close CapCut fully before changing a file. It can take 40 s to quit. If it is open, ask the user to save and close it. If it still runs in the background after they closed it, ask before ending it; never force it on your own.
 - The scripts back up first and update every copy of the project that CapCut keeps. Editing one copy alone gets undone.
 - CapCut locks clips made with its own AI tools. They only work inside that project, so don't delete or move them.
-- Cutouts (background removed) are easiest inside CapCut: select the clip, then Remove background, Auto. A cropped edge at the side of the screen is normal in this style.
+- Cutouts (background removed): CapCut's Remove background, Auto, is quickest. When hair or arms must look clean on a plain wall, use `python scripts/cutout.py host.mp4 host.mov --body wide.mp4@2.2`. It keeps loose hair strands and fills in arms the clip cropped. Its files are 1120 px wide, so multiply the old scale by 1120/720 and keep the position. Allow 1 to 3 minutes per 100 frames, and run one clip at a time if memory is short.
+- A body cropped at the side of the screen is normal in this style. A straight cut on the side facing the middle of the screen is a fault.
+- Zoom in on every cutout over a dark and a bright background before showing the edit. Small overview frames hide bad edges.
+- When exporting on a computer the client is using, ask which screen is free and keep CapCut there. If another window holds the focus, clicks are blocked: ask the client to click CapCut once.
 
 ## Look
 
@@ -45,6 +48,7 @@ A finished ad of 47 to 53 s had 19 to 30 shots, each 1 to 4 s. No single view sh
 ## Music
 
 - Use tracks marked for commercial use on every platform where the ad will run. In CapCut's library, the Commercial filter, and check each track's platforms. Some are only cleared for CapCut and TikTok.
+- Try CapCut's own library first; it costs no credits. Never generate music with paid credits without a yes to the exact amount.
 - Start about 21 dB under the voice. Clients asked for quieter both times.
 - One song is safest. Line up its natural lift with the product reveal.
 - Fades: about 0.5 s in and 2 s out.

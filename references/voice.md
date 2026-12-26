@@ -25,4 +25,4 @@ Claude can measure timing, words and pitch but can't judge tone. Say so, and ask
 
 ## Rights
 
-A voice needs a plan that allows commercial use. In December 2026 ElevenLabs' free plan did not include it, and Starter upwards did. Ask what plan the client is on before the ad runs. Never clone a real person's voice without their written consent.
+A voice needs a plan that allows commercial use. In December 2026 ElevenLabs' free plan did not include it, and Starter upwards did. ElevenLabs' help page (read 24 December 2026) says audio made outside a paid subscription stays non-commercial even after subscribing, and audio made while subscribed stays usable after cancelling. So check the plan before the first voice or sound effect is made, not before the ad runs. Never clone a real person's voice without their written consent.
