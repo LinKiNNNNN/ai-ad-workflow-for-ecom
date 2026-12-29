@@ -2,6 +2,8 @@
 
 Real outputs the client accepted, on Omni 1.2 Flash at 720p and Nano Banana 3, December 2026. Copy the wording and fill the brackets in capitals. Change one thing at a time so you know what caused a difference.
 
+P6 to P8 were removed on 29 December 2026 because better methods beat them: product size is now set with `scripts/place_product.py`, and P13 covers talking and silent 3D clips.
+
 Each prompt lists what it proved. Add one only after a real accepted output: see `learning/how-to-learn.md`.
 
 ### P1. Realistic presenter talking to camera
@@ -52,43 +54,6 @@ Plain light-grey background, soft even light.
 Create one vertical 9:16 image. No text, no logos. Stylized 3D animated feature-film render. Appealing simplified shapes, slightly oversized heads, large expressive eyes with glossy catch-lights, wide expressive mouths. Soft subsurface glow on skin, subtle matte finish, believable fabric and skin texture. Soft global illumination, warm bounce light, warm cream and golden honey palette. Shallow depth of field, 35mm lens. Not photorealistic, not live action, not 2D. No recognizable existing characters. Character sheets are only for looks: show each character once, never a sheet, grid or duplicate. [CHARACTER] is the one in image 1: [FULL LOOK]. Use the exact room, furniture and light from image 2. Tight framing: the characters are big and fill the picture for a phone screen. [SHOT SIZE AND ONE CLEAR POSE AND EXPRESSION]. Eyes about a third of the way down the frame, lower third uncluttered.
 ```
 
-### P6. Product at its true size in a generated picture
-- **Result:** fixed a stick drawn as big as a hand.
-- **Settings:** Nano Banana 3, 0 credits. Image 1 is the picture to fix, images 2 and 3 are real photos of the product in a hand.
-
-```text
-Edit image 1 only. Images 2 and 3 are real photos of the real product, used only as a guide for its true size in a hand. Do not copy their hands, skin, background or photo style. Change one thing in image 1: make the [PRODUCT] much smaller, about [NUMBER] percent of its current size. It is no longer than an index finger and about [NUMBER] fingers wide. Scale the whole product down evenly and keep its proportions. Adjust the fingers so they hold it naturally. Keep everything else exactly the same. Do not add, change or invent any text.
-```
-
-### P7. 3D character talking to camera, from an approved frame
-- **Result:** in all five talking 3D shots the right mouth said the full line, including a 24-word offer in 10 s. One had a prop glitch (L15). One needed white lotion removed from the frame first (L05).
-- **Settings:** Video, Ingredients, 720p, 3 to 10 s. Attach only the approved opening frame, plus the saved voice.
-
-```text
-No subtitles, no captions, no on-screen text.
-One continuous 5-second vertical 9:16 shot. Stylized 3D animated feature-film render. Appealing simplified shapes, slightly oversized heads, large expressive eyes with glossy catch-lights, wide expressive mouths. Soft subsurface glow on skin, subtle matte finish, believable fabric and skin texture. Soft global illumination, warm bounce light, warm cream and golden honey palette. Shallow depth of field, 35mm lens. Not photorealistic, not live action, not 2D. No recognizable existing characters.
-The attached picture is the opening frame. Begin exactly on it and keep its set, light and framing.
-[SPEAKER AND ANY OTHER CHARACTER, FULL LOOK].
-[SPEAKER DOES ONE SMALL ACTION] and speaks to the lens at once. [THE OTHER CHARACTER] nods once and keeps his mouth closed. Camera locked off.
-Voice: [ATTITUDE, ACCENT, AGE, PITCH].
-Dialogue: [SPEAKER] says: [EXACT SCRIPT LINE]
-SFX: [ONE SOUND]. Ambient: [ROOM TONE]. Music: none.
-One continuous shot, no cuts. Apart from the change described above, faces, bodies, clothes and set stay the same. No added logos, no on-screen text.
-```
-
-### P8. 3D silent action under a voiceover
-- **Result:** the workhorse for story shots.
-- **Settings:** Video, Frames, start frame only, 720p, 3 to 4 s, 9 to 12 credits.
-
-```text
-No subtitles, no captions, no on-screen text.
-One continuous 4-second vertical 9:16 shot. Stylized 3D animated feature-film render. Appealing simplified shapes, slightly oversized heads, large expressive eyes with glossy catch-lights, wide expressive mouths. Soft subsurface glow on skin, subtle matte finish, believable fabric and skin texture. Soft global illumination, warm bounce light, warm cream and golden honey palette. Shallow depth of field, 35mm lens. Not photorealistic, not live action, not 2D. No recognizable existing characters.
-Animate the attached start frame. Keep its set, light, framing and characters.
-[ONE ACTION WITH A CLEAR END]. The character stays fully in frame and keeps the same shape. Camera locked off.
-SFX: [ONE OR TWO SOUNDS]. Ambient: [ROOM TONE]. Music: none. Nobody speaks, mouths stay closed.
-One continuous shot, no cuts. Apart from the change described above, faces, bodies, clothes and set stay the same. No added logos, no on-screen text.
-```
-
 ### P9. Product reveal
 - **Result:** shape and position held for the whole shot. One label letter came out wrong, so check the label up close.
 - **Settings:** Video, Frames, start frame only, 720p, 5 s, 15 credits.
@@ -116,7 +81,7 @@ Use this order for a story in one place. It replaces guessing and rerunning.
 1. Load the brand's product kit: label picture, true size, room and characters. The user only has to say the product name.
 2. Group shots by camera angle. For each angle make one anchor shot with P11 and check it hard: hands, sizes, who is in the background, label.
 3. Make every other shot of that angle in the same chat with P12. The background comes back pixel for pixel, so small parts can also be moved between pictures for free.
-4. Lay the real label on every product shot with `scripts/fixlabel.py`.
+4. Set the product's true size with `scripts/place_product.py`, then lay the real label on with `scripts/fixlabel.py` if it was redrawn.
 5. If one comes back wrong, name the cause, change the prompt, send once more. If it is a small fault, fix it on the computer instead.
 
 Different angles can run in separate chats at the same time.
@@ -126,7 +91,7 @@ Different angles can run in separate chats at the same time.
 - **Settings:** Nano Banana 3 in the Gemini app, Create images, 9:16, 2K. Attach character, room and product, in that order.
 
 ```text
-Use my 3 pictures to make one vertical 9:16 3D animated film still. Picture 1 is the man, picture 2 is the bedroom, picture 3 is the product. [WHO, WHERE, ONE POSE, ONE EXPRESSION]. [WHO ELSE IS IN THE ROOM AND WHAT THEY ARE DOING]. Copy the bedroom exactly: same bed, nightstand, lamp and window, and the man is a normal size next to the bed. He holds the product from picture 3, no longer than his index finger, label facing us, copied exactly. Warm lamp light. No other text.
+Use my 3 pictures to make one vertical 9:16 3D animated film still. Picture 1 is the man, picture 2 is the bedroom, picture 3 is the product. [WHO, WHERE, ONE POSE, ONE EXPRESSION]. [WHO ELSE IS IN THE ROOM AND WHAT THEY ARE DOING]. Copy the bedroom exactly: same bed, nightstand, lamp and window, and the man is a normal size next to the bed. He holds the product from picture 3, label facing us, copied exactly. Warm lamp light. No other text.
 ```
 
 ### P12. Next shot from the one just made
@@ -138,7 +103,7 @@ Make a new picture from the one you just made. Keep the same man, his size, the 
 ```
 
 ### P13. Short clip prompt when the start picture is already approved
-- **Result:** 13 of the 13 clips that generated were usable on the first take, talking and silent, 700 to 1,100 characters. The picture carries the look, so the words only carry one action. Shorter than P7 and P8; use it first for 3D stories.
+- **Result:** 13 of the 13 clips that generated were usable on the first take, talking and silent, 700 to 1,100 characters. The picture carries the look, so the words only carry one action. It replaced the older, longer P7 and P8, which needed more fixes.
 - **Settings:** Omni 1.2 Flash, 720p, one result. Talking: Ingredients with only the start picture. Silent: Frames, start frame only.
 
 ```text

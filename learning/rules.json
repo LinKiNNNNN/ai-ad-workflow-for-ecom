@@ -29,5 +29,9 @@
   {"id": "polish-words", "lesson": "L40", "kind": "any", "level": "warn", "forbid": "\\b(photo-?realistic|hyper-?realistic|ultra-?(detailed|realistic)|8k|4k|flawless|masterpiece)\\b", "unless": "not photo-?realistic|stylized 3D", "fix": "Polish words can make people look plastic. Say how it was filmed and where the skin detail is instead",
    "bad": "Photorealistic 8K portrait of a woman holding a jar", "good": "Ordinary phone photo by a window, pores on her nose and cheeks"},
   {"id": "product-fast-move", "lesson": "L07", "kind": "video", "level": "warn", "forbid": "\\b(product|bottle|stick|jar|tube|label)\\b[^.]{0,60}\\b(spins?|spinning|twirls?|flips?|tosses|360|full (turn|rotation))\\b|\\b(spins?|twirls?|flips?|tosses) (the|her|his|a) (product|bottle|stick|jar|tube)\\b", "fix": "Fast turns make the product change shape and letters. Hold it still, or turn it 10 to 25 degrees slowly",
-   "bad": "She flips the stick in her hand", "good": "She holds the stick still, label facing the lens"}
+   "bad": "She flips the stick in her hand", "good": "She holds the stick still, label facing the lens"},
+  {"id": "size-by-words", "lesson": "L07", "kind": "image", "level": "warn", "forbid": "\\b(shrink|scale)\\b[^.]{0,60}\\b(product|stick|bottle|jar|tube)\\b|\\bpercent of its (current|original) (size|height|width)\\b|\\bno longer than (an?|her|his) (index )?finger\\b", "fix": "Words don't set a product's size. Make the still with an empty hand and add the real product with scripts/place_product.py",
+   "bad": "Shrink the whole product evenly to about 70 percent", "good": "Her hand is empty, palm toward the lens"},
+  {"id": "one-product-move", "lesson": "L41", "kind": "video", "level": "warn", "forbid": "\\b(cap|lid)\\b.{0,200}\\b(twists?|turns?) (the |its |only the )?(\\w+ )?(base|bottom)\\b|\\b(twists?|turns?) (the |its |only the )?(\\w+ )?(base|bottom)\\b.{0,250}\\b(glides?|rubs?|strokes?|applies)\\b", "fix": "One product move per clip: open, or turn, or apply. Cut between them",
+   "bad": "She pulls off the cap, twists the base and glides it on her heel.", "good": "She lifts the cap straight up and moves it out of frame."}
 ]

@@ -24,6 +24,18 @@ The skill improves because its files change, not because the model remembers. So
 
 Do steps 1 to 7 without being asked. Tell the user in one line what the skill learned.
 
+## Replace, don't pile up
+
+Do this every time the skill or the repo is updated, without being asked:
+
+1. Search every file for older advice on the same subject: `lessons.md`, `proven-prompts.md`, `rules.json`, `references/`, the recipes, `SKILL.md` and the brand file.
+2. Compare them on real results: a real take beats research, a newer real take beats an older one, and fewer retakes beats more.
+3. The weaker one is deleted or rewritten into the stronger one. Never leave two answers to one question. If the older one is better, keep it and drop the new idea.
+4. Fix every line that pointed to what was removed.
+5. In the reply, list what was removed and what beat it, so the user can object. The old version stays in the backup and in the repo's history.
+
+Safety, honesty and legal rules are not replaced this way.
+
 ## When something works well
 
 Add a prompt to `learning/proven-prompts.md` only after the client accepted the real output. Keep the exact wording, replace brand details with placeholders, and note model, length, credits and takes. A prompt that worked beats a cleverer one that hasn't been tried.

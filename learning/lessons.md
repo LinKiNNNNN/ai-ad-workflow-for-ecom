@@ -56,14 +56,21 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **Status:** proven
 - **Learned:** 2026-12-24, ad 2
 
-### L07. The product comes out the wrong size or with wrong letters
-- **Cause tags:** `product-size`, `label-warped`
-- **What went wrong:** A small stick was drawn as big as a hand. In a moving shot the label read HOISTURIZING.
-- **Why:** The model has no idea of real size, and it redraws small letters in motion.
-- **Do this:** Attach a real photo of the product in a hand. State the size against fingers ("no longer than an index finger"). Keep the product still or rising slowly, label facing the lens, and say "Do not redraw, change or invent any text". Zoom in on the still and read every word before paying for the video. For full accuracy use real footage. Tiny errors on a fast shot can be left if the client agrees.
-- **If the size is still wrong:** asking in words did not shrink it enough. Paste a smaller cut-out of the product into the picture yourself, have the picture model repair only the blurry patches around it, then lay the real label back on. Pick one approved shot as the size guide, in the same style as the ad, and compare every product shot with it before paying for clips. Measure it with `scripts/product_check.py`: over 10% off is a fix, not a judgement call. Make close, medium and wide as separate stills from one master. Method in `references/product-consistency.md`.
-- **Status:** proven for size, trial for lettering
-- **Learned:** 2026-12-24, all three ads
+### L07. The product comes out the wrong size, stretched, or with wrong letters
+- **Cause tags:** `product-size`, `product-shape`, `label-warped`
+- **What went wrong:** A small stick was drawn as big as a hand in three ads. Asked to shrink it to 70 percent, the model changed nothing. Copying the grip from a real photo helped but left it 20 to 30 percent too big. Repairing the picture around a smaller pasted stick stretched the cap up to her fingertips.
+- **Why:** The model has no idea of real size. It fits the product to the hand, so any gap gets filled with more product.
+- **Do this:** Never let the model draw the product. Make the still with an empty open hand, then lay the real product on with `scripts/place_product.py`, sized from her palm. One edit may then close her thumb under the base. Measure again, and lay the label back on with `scripts/fixlabel.py`, because that edit scrambles the small print. In the clip keep it still or rising slowly, and check it with `scripts/product_check.py`. Method in `references/product-consistency.md`.
+- **Status:** proven for the still by measuring it (client not asked yet), trial for a realistic clip
+- **Learned:** 2026-12-29, five free tries on one picture. Replaces the older advice to describe the size, shrink by percent, or repair around a cut-out
+
+### L41. Product moves were guessed, not seen
+- **Cause tags:** `product-mechanics`
+- **What went wrong:** Notes said the cap was ringed. Real footage showed a smooth cap over a ringed neck, a cap that pulls off without turning, and balm that rises only 5 to 7 mm in 4 seconds.
+- **Why:** The notes came from still pictures of the closed product.
+- **Do this:** Before prompting any opening, twisting or applying shot, study one slow real take of each move and write a motion card. One move per clip, started from a real frame.
+- **Status:** trial
+- **Learned:** 2026-12-29, five client videos
 
 ### L08. An on-screen face seems to say the voiceover
 - **Cause tags:** `mouth-moves`, `wrong-speaker`
@@ -160,7 +167,7 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **Cause tags:** `missing-context`
 - **What went wrong:** Flow keeps nothing between generations.
 - **Why:** Each generation starts from only the prompt and the attachments.
-- **Do this:** Paste the full character, set and style text every time. Attach the approved opening frame alone when everyone is already in it; adding character sheets can put a second copy in the shot. Attach the same empty-room picture for every shot in a room.
+- **Do this:** With an approved opening frame attached, keep the words short: one look line per person, one action (P13). With no frame, paste the full character, set and style text. Attach the approved opening frame alone when everyone is already in it; adding character sheets can put a second copy in the shot. Attach the same empty-room picture for every shot in a room.
 - **Status:** proven
 - **Learned:** 2026-12-22, both ads
 
