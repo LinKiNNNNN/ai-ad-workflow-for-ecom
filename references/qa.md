@@ -2,6 +2,8 @@
 
 **Start with the tool:** `python scripts/check_clip.py clip.mp4 --line "Exact line" --sheet sheet.jpg`. Then open the sheet and check the frames below. Mistakes seen on real ads, with fixes, are in `learning/lessons.md`; this table is the wider research.
 
+**Any shot with the product:** `python scripts/product_check.py clip.mp4 --label approved-still.jpg --box x0 y0 x1 y1 --sheet sheet.jpg`. It sweeps the clip for size, shape and label. `python scripts/color_check.py host.mp4 cutaway.mp4` finds cutaways that are too warm, bright or strong. Both flag what to look at; you decide.
+
 **Retake or keep?** Full-screen talking shots must be perfect. In a corner, under a cutaway or in a one-second shot, trim or hide the fault for free. After two failed takes, fix the opening picture instead of paying for a third.
 
 Quality is the strongest trust lever available: NIQ found low-quality AI visuals raised cognitive load, and the safest policy is to discard any take with artifacts rather than ship "good enough" ([NIQ](https://nielseniq.com/global/en/news-center/2024/niq-research-uncovers-hidden-consumer-attitudes-toward-ai-generated-ads/)). Run this pass on every candidate take and again on the assembled cut.
@@ -9,7 +11,7 @@ Quality is the strongest trust lever available: NIQ found low-quality AI visuals
 | Check | Pass when |
 |---|---|
 | Identity | Face, hair, proportions and wardrobe match the references |
-| Product | Shape, colors, cap and label match the hero frame; no invented text |
+| Product | Shape, colors, cap, number of parts and label match the approved still in every frame; within 10% of true size against the hand; no invented text |
 | Hands | Correct fingers, believable grip, label not occluded |
 | Text | No subtitles, pseudo-letters, signs or watermarks |
 | Speech | Right mouth for each line, every word complete, nothing cut mid-word |
@@ -41,6 +43,15 @@ Quality is the strongest trust lever available: NIQ found low-quality AI visuals
 | False celebrity block | Photoreal face filter | Adjust the face, use a stylized design, or film for real ([Google AI forum](https://discuss.ai.google.dev/t/request-allowlist-for-veo-3-1-reference-images-ai-generated-character-blocked-as-celebrity-support-code-15236754/191733.md)) |
 | Ungradeable footage | Weather or heavy look baked in | Generate clean, add weather and grade in post ([Google Think: KPN](https://business.google.com/en-all/think/ai-excellence/kpn-veo-ai-video-ad/)) |
 | Credits run out mid-project | Drafting at 720p, no storyboard gate | 360p drafts, approved stills first, one variable per retry |
+
+### Final check of the finished ad
+
+Run this on the exported file, not the preview. At most three rounds, to protect time and credits.
+
+1. **Every cut:** look about 1.5 s either side for a flash, jump, frozen picture, hidden caption or audio click. Also the first and last 2 s. A frozen face over 0.2 s is a fault.
+2. **Hook alone:** judge the first 3 s as its own pass or fail.
+3. **Fresh eyes:** whoever made the ad misses its faults. Give a reviewer that hasn't seen the work only the video, the approved script and the client's own words, never your reasons. Ask for faults with times, ranked, then the three best fixes. On the next version, mark each fault FIXED, PARTLY or STILL PRESENT and end with SHIP or ONE MORE PASS. In Claude Code a new agent can do this; it uses extra tokens, so offer it for the final cut only. Idea from [motion-video-kit](https://github.com/echris6/motion-video-kit/blob/HEAD/business-motion-film/references/critic-prompts.md) (MIT).
+4. **Sound survived:** check in the export that each effect can be heard and the end card is not much quieter than the speech.
 
 ### Pilot gate: how a recipe becomes an SOP
 
