@@ -14,9 +14,9 @@
 
 1. Character sheets (P4): test each one by asking what a stranger would call it.
 2. Empty rooms, one picture each, attached to every shot in that room.
-3. Opening frames (P5), tight for a phone. Product size with P6.
-4. Two test clips: the hardest talking shot (P7) and the product shot (P9).
-5. The rest (P8 for silent shots). Then one review video.
+3. Opening frames (P5), tight for a phone. Product at true size with `scripts/place_product.py`.
+4. Two test clips: the hardest talking shot (P13) and the product shot (P9).
+5. The rest, also with P13. Then one review video.
 6. Voices: a separate voice for each character. Then edit.
 
 **Costs, measured.** 47 s finished: 252 Flow credits for 22 paid clips, 45 of those credits on failed, rejected or misqueued takes, plus one shot made in CapCut's own AI for 128 CapCut credits. Pictures 0.

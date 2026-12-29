@@ -25,7 +25,7 @@
 
 **Watch out**
 
-- The presenter may hold the product only when it stays still, from an approved start still, for 3 to 5 s, with the label locked afterwards. Five 3D clips passed that way; realistic hands are still a trial. For twisting, applying and moving hands, use real footage. See `references/product-consistency.md`.
+- The presenter may hold the product only when it stays still, from an approved start still, for 3 to 5 s, with the label locked afterwards. Five 3D clips passed that way; realistic hands are still a trial. For opening, twisting and applying, use real footage first, and study it before generating any. See `references/product-consistency.md`.
 - A presenter in medical clothes can read as a medical professional endorsing the product. Say this once, plainly, before making her. If the client goes ahead, that is their decision: don't repeat the warning on every message, but keep the script free of "as a doctor" or "I recommend".
 - The presenter may not claim to have used the product (see the script rule in `references/recipe-rules.md`).
 - Use real product photos for the label, and check the script's ingredients against the label before the first paid clip.
