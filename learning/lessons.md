@@ -354,3 +354,12 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **Do this:** Build versions by copying the whole original project. Measure loudness on every export and match them before delivery. Bring CapCut to the front before each export, keep it on the client's spare screen, and get view access to their other open windows so they stay visible.
 - **Status:** trial
 - **Learned:** 2026-12-27, nine-ad export
+
+### L42. A tilted head made her tilt and turn the product too
+
+- **Cause tags:** `product-mechanics`
+- **What went wrong:** The prompt said to tilt her head toward the product and keep it still. She tilted and turned the stick for about a second, the small print scrambled in the whole clip, and the old label tool squeezed the label to 79% of its width.
+- **Why:** Moving the head toward the product invites the hand to move. The old tool was allowed to stretch the label to make it fit.
+- **Do this:** In a product hold, let only the eyes and smile move and leave the head and hand still. Use P14: the retake passed first time. Then run `labellock.py`. It no longer stretches the label, but even with the word `round` it can miss a real turn, so cut a tilted second out instead of repairing it.
+- **Status:** trial
+- **Learned:** 2026-12-29, first clip made from a true-size picture

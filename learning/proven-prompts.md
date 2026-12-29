@@ -118,3 +118,11 @@ The lips match every word, clearly. Nobody else speaks.
 SFX: none. Ambient: quiet room. Music: none.
 No cuts. Faces, hands, clothes, objects and room stay the same from the first frame to the last. Nothing new appears.
 ```
+
+### P14. Presenter holds the product still, silent
+- **Result:** 1 of 1. The product moved 12 px at most in 4 seconds, against a tilt and turn when the prompt asked for a head tilt (L42).
+- **Settings:** Omni 1.2 Flash, Frames, start frame only, 720p, 4 s, 12 credits. Start from a true-size picture. Flow still scrambles the small print, so finish with `labellock.py` without `round`.
+
+```text
+No subtitles, no captions, no on-screen text. One continuous 4-second vertical 9:16 shot, real phone selfie video, [LIGHT]. Begin exactly on the attached picture and keep its framing, light, woman, room and product. She looks straight into the lens the whole time. Only her eyes and mouth move: she blinks twice and her small closed-mouth smile slowly grows warmer. Her head stays upright and still. Her raised hand, wrist and fingers stay completely still, and the product stays upright in the same place, label facing the lens. The phone is steady, no zoom, no camera movement. Nobody speaks, mouth stays closed. SFX: none. Ambient: quiet room. Music: none. No cuts. The product keeps the same shape, size and label from the first frame to the last. Nothing new appears.
+```
