@@ -8,7 +8,7 @@ A Google Flow AI video workflow, packed as a Claude skill. It takes a video ad f
 - Writes prompts for Google Flow, starting from ones that worked on real ads
 - Checks every prompt against your script and against past mistakes
 - Checks finished clips: words, trim points, pauses, frames
-- Measures the product's true size in a picture, and checks that its size, shape and label hold through a clip
+- Puts the real product into a presenter's hand at its true size, and checks that its size, shape and label hold through a clip
 - Replaces the voice while keeping the lips matched
 - Times captions and builds the CapCut project
 - Covers 31 ad formats, budgets, and US and EU ad rules

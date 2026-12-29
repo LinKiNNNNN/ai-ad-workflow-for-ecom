@@ -38,7 +38,7 @@ After every take, voice, edit or client comment, without being asked:
 1. Log it, pass or fail: `python scripts/learn.py take ...`
 2. If it was wrong, find the real cause by looking at the output and the prompt.
 3. Fix the clip, free if possible.
-4. Fix the exact prompt block, rule or step that caused it, and write or strengthen the lesson.
+4. Fix the exact prompt block, rule or step that caused it, and write or strengthen the lesson. **Replace what was beaten, don't add beside it.**
 5. Run `python scripts/learn.py test`.
 6. Tell the user in one line what the skill learned.
 
@@ -63,10 +63,10 @@ A client saying something looks off counts as a failure even when every check pa
 It compares every spoken line with the script and catches the mistakes already learned. Fix every ERROR. For a LOOK, decide and say why. Then check by eye:
 
 - One main action and one camera move
-- Product shots: right size against the hand, fingers off the label, still or slow, and the approved still attached
+- Product shots: the real product pasted in at true size, never drawn by the model. Fingers off the label, still or slow. For any opening, twisting or applying, the motion card from real footage
 - Three attached references or fewer, or only the approved opening frame
 - @handles and voices only in Ingredients shots. Frames shots describe motion only, with no dialogue
-- Full descriptions in every prompt, because separate generations share no memory
+- Approved opening frame attached: short prompt, one action. No frame: full descriptions, because separate generations share no memory
 - Logos, prices, claims and app screens are added in the edit, because generated text is unreliable
 
 ## What to deliver with a plan
@@ -98,6 +98,7 @@ All need Python. Clip and voice tools also need ffmpeg and faster-whisper. Run a
 | `scripts/learn.py` | Checks prompts, logs takes and ad results, shows progress, tests the skill, updates the GitHub folder |
 | `scripts/check_clip.py` | Compares a clip's words with the script, gives trim points and pauses, saves a sheet of frames |
 | `scripts/compare_voice.py` | Checks that a new voice still matches the lips |
+| `scripts/place_product.py` | Puts the real product into a hand at its true size, so the model never draws it (needs opencv-python) |
 | `scripts/product_check.py` | Measures the product's true size in a still, and sweeps a clip for changes in size, shape or label (needs opencv-python) |
 | `scripts/color_check.py` | Finds cutaways that are too warm, bright or strong beside the presenter (needs opencv-python) |
 | `scripts/fixlabel.py` | Lays the real product label over a generated picture (needs opencv-python) |
