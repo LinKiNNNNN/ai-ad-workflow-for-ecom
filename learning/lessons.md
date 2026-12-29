@@ -61,7 +61,7 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **What went wrong:** A small stick was drawn as big as a hand. In a moving shot the label read HOISTURIZING.
 - **Why:** The model has no idea of real size, and it redraws small letters in motion.
 - **Do this:** Attach a real photo of the product in a hand. State the size against fingers ("no longer than an index finger"). Keep the product still or rising slowly, label facing the lens, and say "Do not redraw, change or invent any text". Zoom in on the still and read every word before paying for the video. For full accuracy use real footage. Tiny errors on a fast shot can be left if the client agrees.
-- **If the size is still wrong:** asking in words did not shrink it enough. Paste a smaller cut-out of the product into the picture yourself, have the picture model repair only the blurry patches around it, then lay the real label back on. Pick one approved shot as the size guide and compare every product shot with it before paying for clips.
+- **If the size is still wrong:** asking in words did not shrink it enough. Paste a smaller cut-out of the product into the picture yourself, have the picture model repair only the blurry patches around it, then lay the real label back on. Pick one approved shot as the size guide, in the same style as the ad, and compare every product shot with it before paying for clips. Measure it with `scripts/product_check.py`: over 10% off is a fix, not a judgement call. Make close, medium and wide as separate stills from one master. Method in `references/product-consistency.md`.
 - **Status:** proven for size, trial for lettering
 - **Learned:** 2026-12-24, all three ads
 
@@ -112,6 +112,14 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **Do this:** Follow the "One-shot picture recipe" in `learning/proven-prompts.md`. One approved anchor shot per camera angle, then edits of it in the same chat. After one failure, find the cause and change the prompt. Never send the same prompt a second time.
 - **Status:** proven
 - **Learned:** 2026-12-24, ad 3
+
+### L40. Polish words make a real person look plastic
+- **Cause tags:** `plastic-skin`
+- **What went wrong:** Research warning from public prompt guides, not yet seen in our own takes.
+- **Why:** Words such as photorealistic, 8K and flawless likely point to retouched studio pictures.
+- **Do this:** Say how it was filmed and where the skin detail is, as in `references/recipes/19-ugc-creator-testimonial.md`.
+- **Status:** trial
+- **Learned:** 2026-12-29, GitHub research
 
 ### L30. Small label print is scrambled even when the big words are right
 - **Cause tags:** `label-warped`
@@ -321,3 +329,21 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **Do this:** Offer the free route first. If paid is better, state the cost and wait for a clear yes to that amount.
 - **Status:** proven
 - **Learned:** 2026-12-26, male doctor ad
+
+### L38. Flow blocks a harmless 3D character shot
+
+- **Cause tags:** `safety-block`
+- **What went wrong:** A cartoon heel was blocked twice as sexual content, the second time with no liquid in the picture. An older woman in bed was blocked as a minor. The pictures themselves had been made without trouble.
+- **Why:** For the heel it was most likely the start picture, a tall smooth close-up: new wording and a cleaner picture both failed. For the older woman it was the wording, which never gave her age.
+- **Do this:** Start from a frame of a clip Flow already accepted, with the full proven description. State true ages and relationships for people. Both passed on the first try this way. If it is still blocked, use an approved clip or a slow zoom on the picture with a voiceover.
+- **Status:** trial
+- **Learned:** 2026-12-27, new hooks for ads 2 and 3
+
+### L39. Batch export: locked clips, quiet versions, lost focus
+
+- **Cause tags:** `edit-export`
+- **What went wrong:** A clip made inside CapCut would not play in a new project. Two ads exported 4 to 5 dB quieter than the third. Export clicks stopped whenever the client used another window.
+- **Why:** CapCut locks its own AI clips to a copy of the original project. Each ad's voice level was set separately. Screen clicks only work while CapCut is in front.
+- **Do this:** Build versions by copying the whole original project. Measure loudness on every export and match them before delivery. Bring CapCut to the front before each export, keep it on the client's spare screen, and get view access to their other open windows so they stay visible.
+- **Status:** trial
+- **Learned:** 2026-12-27, nine-ad export
