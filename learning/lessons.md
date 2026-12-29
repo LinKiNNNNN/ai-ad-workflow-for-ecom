@@ -133,7 +133,7 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **What went wrong:** Three good product shots had nonsense in the small lines.
 - **Why:** The model redraws small letters.
 - **Do this:** Don't regenerate. Lay the real label over the picture with `scripts/fixlabel.py`, free. Do it on every product shot before showing it, and keep one clean, front-on label picture in the brand file.
-- **In a moving clip:** `scripts/labellock.py` tracks the label and pastes the sharp one over it. Use it where the product is held still. Stop it (last argument, in seconds) before the product drops, turns or goes behind something: on a fast drop into a pocket the pasted label lagged and slid over the rim, and the client saw it. It fades out over 4 frames. Look at every frame around the stop.
+- **In a moving clip:** `scripts/labellock.py` tracks the label and pastes the sharp one over it. Use it where the product is held still. Stop it (the `paste` argument, in seconds) before the product drops, turns far or goes behind something: on a fast drop into a pocket the pasted label lagged and slid over the rim, and the client saw it. It fades out over 4 frames. Look at every frame around the stop.
 - **Status:** proven
 - **Learned:** 2026-12-24, ad 3, three pictures and six clips fixed
 
@@ -360,6 +360,6 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **Cause tags:** `product-mechanics`
 - **What went wrong:** The prompt said to tilt her head toward the product and keep it still. She tilted and turned the stick for about a second, the small print scrambled in the whole clip, and the old label tool squeezed the label to 79% of its width.
 - **Why:** Moving the head toward the product invites the hand to move. The old tool was allowed to stretch the label to make it fit.
-- **Do this:** In a product hold, let only the eyes and smile move and leave the head and hand still. Use P14: the retake passed first time. Then run `labellock.py`. It no longer stretches the label, but even with the word `round` it can miss a real turn, so cut a tilted second out instead of repairing it.
+- **Do this:** In a product hold, let only the eyes and smile move and leave the head and hand still. Use P14: the retake passed first time. Then run `labellock.py`, with the word `round` for a tube or stick that turns. It was rebuilt to work the movement out from the picture's edges instead of trying positions: about 4 times faster, and it follows a turn the older version missed. After a turn of more than about 20 degrees a thin strip of old print still shows at the side, so cut that second out.
 - **Status:** trial
 - **Learned:** 2026-12-29, first clip made from a true-size picture
