@@ -7,14 +7,35 @@ No source had a tested way to keep a small product the same size in close, mediu
 ## The method
 
 1. **Build a product kit once** (below).
-2. **Make one approved master still** of the presenter holding the product, 9:16, in Nano Banana 3.
-3. **Make each shot size as its own still**, one or two edits away from the master. Never ask the video model to zoom from wide to close. (Trial)
-4. **Measure the size** with `scripts/product_check.py --product`. Fix it before paying. (Own: words alone did not shrink it enough)
-5. **Lay the real label on** with `scripts/fixlabel.py`. (Own)
+2. **Make the presenter still with an EMPTY open hand**, palm toward the lens, in Nano Banana 3. Same face and room for every shot.
+3. **Lay the real product on it** with `scripts/place_product.py`, sized from the width of her palm. The model never draws the product, so size and label are right by default. (Own)
+4. **Close the hand with one edit**: thumb over the plain base, fingers behind. Then measure with `scripts/product_check.py --product`. Size held in our test, the small print did not, so always finish with `scripts/fixlabel.py`, using the picture the product was pasted from. (Own)
+5. **Make each shot size as its own still** from the same empty-hand picture. Never ask the video model to zoom from wide to close. (Trial)
 6. **Animate from that still**, 3 to 5 s, one small action. Silent: Frames, start frame. Talking: Ingredients with only the approved still. (Own)
 7. **Sweep the whole clip** with `scripts/product_check.py`, not just the first and last frame. One team's defect at 11.0 s was missed by looking at one frame per shot ([Scenario](https://github.com/scenario-labs/skills/blob/HEAD/skills/scenario-consistency/SKILL.md)). (Tested elsewhere)
-8. **Lock the label** with `scripts/labellock.py` where the product is held still. (Own)
+8. **Fix the label** where needed: `scripts/fixlabel.py` on a still, `scripts/labellock.py` on a clip where the product is held still. (Own)
 9. **Cut in real footage** for the twist, the label close-up, the balm on skin and any result.
+
+**What no longer counts as a method** (tested 29 December 2026): asking for the right size in words, asking an edit to shrink the product, and asking the model to repair the picture around a smaller product. The last one kept the width but stretched the cap upward to reach her fingertips.
+
+## Learn the product's moves from real footage first
+
+Do this before writing any prompt where the product opens, turns or touches skin. The model has never seen this product move, and neither have you.
+
+1. Ask for one slow, close take of each move: opening, turning, using, closing.
+2. Look at 2 frames a second for the whole take, then 8 to 10 a second for the moment itself.
+3. Write a **motion card** in the brand file: what moves, what stays still, which hand holds where, how far, how long, what is left on the skin.
+4. Save one sharp frame of each state to the product kit. They are the best start pictures and size guides.
+5. Check old notes against it. One real take proved that rings we had described on a cap belong to the neck under it.
+
+**Motion card for a twist-up stick** (one real product, five takes. Check yours before copying)
+
+| Move | What really happens | What a model gets wrong |
+|---|---|---|
+| Cap off | Pulled straight up by thumb and fingers, not unscrewed. Clear of the neck in about 0.3 s, then tips slightly. Label does not turn. The ringed neck and balm stay behind | Unscrewing, a ringed cap, an empty neck |
+| Twist up | One hand holds the body by its sides. The other turns only the bottom band, in short turns, letting go and gripping again about every 0.8 s. The balm rises straight and does not spin. About 2 cm in 12 s, so 5 to 7 mm in a 4 s clip | Balm shooting up, label spinning, whole stick turning |
+| Glide | Stick tipped on its side, balm end square on the skin, short slow strokes. The label is then sideways | Upright stick, balm hovering, thick yellow paste |
+| After | A thin clear shine, no color and no visible layer | White cream, drips |
 
 ## Product kit
 
@@ -62,16 +83,28 @@ Share of the frame = product height divided by the real height the frame shows, 
 
 With the product attached, call it "the product" and spend the words on the hand, the action and the camera. Describing the look again can fight the picture ([Scenario](https://github.com/scenario-labs/skills/blob/HEAD/skills/scenario-gemini-omni/SKILL.md)). This is the exception to "describe everything in full": people, clothes and rooms still get their full block. (Trial)
 
-**Master still (Nano Banana 3).** Picture 1 is the presenter, 2 the room, 3 the real product in a real hand. (Trial)
+**Empty-hand still (Nano Banana 3).** Attach the approved presenter picture. (Own: same face, hair and room came back on the first try)
 
 ```text
-Use my 3 pictures to make one vertical 9:16 phone photo. Picture 1 is the woman, picture 2 is the room, picture 3 is the real product in a real hand and is the guide for its true size. She is [AGE], framed from the chest up, holding the product beside her chin with her thumb in front and four fingers behind, label facing the lens and not covered. The product keeps the same size against her fingers as in picture 3. Ordinary phone photo by a window: pores on her nose and cheeks, fine lines at her eyes, slightly uneven skin tone, a few loose hairs, uneven daylight. Copy the label exactly. No other text.
+Her hand is empty: an open, relaxed hand raised beside her cheek, palm toward the lens, four fingers together. The palm and all four fingers are fully visible with natural lines, knuckles and skin texture, and nothing is in the hand. Keep her face, expression, hair, clothes, room, light and framing exactly the same. Ordinary sharp phone photo. No objects, no text.
 ```
 
-**Next framing, from the master, same chat.** Always go back to the master, not to the last edit: long chains soften detail. (Trial)
+Then place the product where people really hold it: over the fingers, base level with the thumb.
+
+`python scripts/place_product.py empty.jpg out.jpg --product photo.jpg --box x0,y0,x1,y1 --cm 8 --guide x1,y1,x2,y2=7.6 --at X,Y --angle 4`
+
+7.6 cm is a usual width across an adult woman's palm below the fingers, 8.4 a man's. The product photo should be upright and lit like the scene.
+
+**Close the hand (Nano Banana 3).** (Own: worked on the first try. Size stayed at 462 px, exactly as pasted, but the small print was scrambled again)
 
 ```text
-Make a new picture from the first approved picture. Keep the same woman, clothes, room, light and product, and keep the product the same size against her fingers. Change only the framing: [HAND CLOSE-UP / WAIST UP / SEATED, APPLYING IT TO HER HEEL]. Vertical 9:16, no other text.
+Change only her thumb and fingertips so she is really holding the product. Her thumb folds across the front of the clear bottom band and presses it gently against her fingers. Her four fingers stay behind the product and curl forward very slightly. The thumb covers only the clear band, never the label. The product does not change at all: same small size, same place, same height and width, same clear cap, same label. Her fingertips still reach well above the top of the cap. Add soft natural contact shadows. Keep her face, hair, hand size, clothes, room, light and framing exactly the same. Do not add or change any text.
+```
+
+**Next framing, from the empty-hand master.** Then place the product again at its true size for that framing. Always go back to the master, not to the last edit: long chains soften detail. (Trial)
+
+```text
+Make a new picture from the attached one. Keep the same woman, clothes, room and light. Her hand is empty. Change only the framing: [HAND CLOSE-UP / WAIST UP / SEATED, HAND NEAR HER HEEL]. Vertical 9:16, no objects in her hand, no text.
 ```
 
 **Clip, product held (Omni).** (Trial for realistic people; the same approach, not these exact words, held in five 3D clips)
@@ -103,15 +136,39 @@ Make the product still at each size the ad needs: hand close-up, chest up, apply
 |---|---|
 | Held still, small head movement | Generate |
 | Raised slowly into frame | Generate, at most a 10 to 25 degree turn |
-| Balm already touching skin, one short slow stroke | Generate the picture with contact already made, then one stroke. Real footage is better |
-| Cap coming off, balm twisting up | No source shows this working. Cut from capped to uncapped, or film it |
+| Glide on skin | Real footage first. If generated: start picture with contact already made, stick on its side, one short slow stroke |
+| Cap coming off | Real footage first. If generated: start picture with fingers already on the cap, prompt below |
+| Twisting up | Real footage first. If generated: start picture with both hands in place, 5 to 7 mm of rise in 4 s |
 | Fingers crossing the label, fast turns, walking while handling it | Avoid. Do one or the other |
 
 A generated clip may show how to hold or place the product. It may not show a result.
 
+**One move per clip.** Start each from a real frame of that move, or a still built from one. (Trial, written from the real footage, not yet run in Flow)
+
+```text
+No subtitles, no captions, no on-screen text.
+One continuous 3-second vertical 9:16 shot, real phone video, close on two hands, daylight.
+Begin exactly on the attached picture. One hand holds the product still by its lower half. The other hand's thumb and fingers lift the smooth clear cap straight up in one easy pull, without turning it, and move it out of frame to the right. The clear ringed neck and the golden balm inside it stay where they are. The label stays still and faces the lens.
+Camera locked off. SFX: a soft plastic pop. Ambient: quiet room. Music: none. Nobody speaks. No cuts. The product keeps the same shape, size and label from first frame to last.
+```
+
+```text
+No subtitles, no captions, no on-screen text.
+One continuous 4-second vertical 9:16 shot, real phone video, close on two hands, daylight.
+Begin exactly on the attached picture. One hand holds the product still by its sides. The fingers of the other hand turn only the clear bottom band in short turns, let go, and grip it again. The balm rises slowly and straight up by less than a fingertip and does not spin. The label stays still and faces the lens.
+Camera locked off. SFX: faint clicks. Ambient: quiet room. Music: none. Nobody speaks. No cuts. The product keeps the same shape, size and label from first frame to last.
+```
+
+```text
+No subtitles, no captions, no on-screen text.
+One continuous 4-second vertical 9:16 shot, real phone video, close on an open palm, daylight.
+Begin exactly on the attached picture, with the balm already touching the skin. The product lies on its side, its rounded balm end flat on the palm. The hand slides it a few centimetres across the palm in one slow, light stroke and back. It leaves only a thin clear shine, no color and no thick layer.
+Camera locked off. SFX: none. Ambient: quiet room. Music: none. Nobody speaks. No cuts. The product keeps the same shape and size from first frame to last.
+```
+
 ## When a clip comes back wrong
 
-1. Size, shape or label wrong in the still: fix the still, free. Never hope the clip corrects it.
+1. Size, shape or label wrong in the still: paste the real product again with `scripts/place_product.py`, free. Never hope the clip corrects it.
 2. Good clip, wrong product: one edit turn, naming what stays, then "Replace the product with the one in the attached picture, present from the very first frame. Keep everything else the same." Costs normal credits. (Trial)
 3. Label only: `scripts/labellock.py`, free.
 4. Two failed takes: use the still with a slow zoom, or real footage.

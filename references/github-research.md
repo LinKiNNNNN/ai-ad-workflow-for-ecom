@@ -30,4 +30,4 @@ Read on 29 December 2026. Stars show popularity, not that a method works, so eac
 
 ## Still open
 
-No repo tested product size across framings, a balm stick on skin, or a cap coming off in Flow. Our own takes have to answer that. Log each one with `scripts/learn.py take`.
+No repo tested product size across framings, a balm stick on skin, or a cap coming off in Flow. Size in a still is now solved by our own method, and the real moves are recorded from footage: see `references/product-consistency.md`. Generated opening, twisting and gliding are still open. Log each one with `scripts/learn.py take`.

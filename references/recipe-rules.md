@@ -6,6 +6,8 @@ Every recipe assumes the T1 blocks are pasted where brackets appear and that [BR
 
 **Script rule for every AI person, voice or mascot.** It may state a fact you can prove. It may not say or imply that it used, liked, recommended or benefited from the product. Any line that shows a symptom going away is a health claim, even without words.
 
+**Whenever a recipe says someone holds the product,** don't let the video model build that hand from references. Start the clip from a still with the real product placed at its true size, as in `references/product-consistency.md`. This overrides the mode named in the recipe.
+
 | Need in the shot | Mode | Why |
 |---|---|---|
 | Recurring person, mascot or product, any dialogue | Omni Ingredients (three refs or fewer, plus @Voice) | Identity and voice references |

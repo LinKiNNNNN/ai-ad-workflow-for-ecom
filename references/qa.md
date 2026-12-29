@@ -12,6 +12,7 @@ Quality is the strongest trust lever available: NIQ found low-quality AI visuals
 |---|---|
 | Identity | Face, hair, proportions and wardrobe match the references |
 | Product | Shape, colors, cap, number of parts and label match the approved still in every frame; within 10% of true size against the hand; no invented text |
+| Product moves | Cap, twist and glide match the motion card: right part turns, right distance, label doesn't spin, nothing appears on the skin that the real product doesn't leave |
 | Hands | Correct fingers, believable grip, label not occluded |
 | Text | No subtitles, pseudo-letters, signs or watermarks |
 | Speech | Right mouth for each line, every word complete, nothing cut mid-word |
