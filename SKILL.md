@@ -20,7 +20,7 @@ Take an ad from script to finished edit, and get better at it every time. Do as 
 | 1. Script | Keep it word for word. List claims that need proof, unclear pronunciation, and lines that conflict with the label, then ask once | `references/compliance.md` for health, beauty, drug, food or finance products, AI people or testimonials |
 | 2. Reference ad | Measure cuts, framing, captions and pace. Copy the craft, not the people or characters | |
 | 3. Plan | Shot list with time, line, picture, mode, seconds, credits. Argue against your own first ideas and show what changed | One recipe below, `references/recipe-rules.md`, `references/templates.md` |
-| 4. Pictures | Presenter or characters, empty rooms, product, then every opening frame. Free. Follow the one-shot picture recipe. Get the storyboard approved | `learning/proven-prompts.md` |
+| 4. Pictures | Presenter or characters, empty rooms, product, then every opening frame. Free. Follow the one-shot picture recipe. Measure the product's size in every still. Get the storyboard approved | `learning/proven-prompts.md`, and `references/product-consistency.md` for any shot with the product |
 | 5. Prompts | Write them, then run the check below | |
 | 6. Clips | Test the two hardest shots, then the rest | `references/browser.md` |
 | 7. Check | Words, trim points and frames for every clip | `references/qa.md` |
@@ -63,6 +63,7 @@ A client saying something looks off counts as a failure even when every check pa
 It compares every spoken line with the script and catches the mistakes already learned. Fix every ERROR. For a LOOK, decide and say why. Then check by eye:
 
 - One main action and one camera move
+- Product shots: right size against the hand, fingers off the label, still or slow, and the approved still attached
 - Three attached references or fewer, or only the approved opening frame
 - @handles and voices only in Ingredients shots. Frames shots describe motion only, with no dialogue
 - Full descriptions in every prompt, because separate generations share no memory
@@ -97,6 +98,8 @@ All need Python. Clip and voice tools also need ffmpeg and faster-whisper. Run a
 | `scripts/learn.py` | Checks prompts, logs takes and ad results, shows progress, tests the skill, updates the GitHub folder |
 | `scripts/check_clip.py` | Compares a clip's words with the script, gives trim points and pauses, saves a sheet of frames |
 | `scripts/compare_voice.py` | Checks that a new voice still matches the lips |
+| `scripts/product_check.py` | Measures the product's true size in a still, and sweeps a clip for changes in size, shape or label (needs opencv-python) |
+| `scripts/color_check.py` | Finds cutaways that are too warm, bright or strong beside the presenter (needs opencv-python) |
 | `scripts/fixlabel.py` | Lays the real product label over a generated picture (needs opencv-python) |
 | `scripts/labellock.py` | Keeps the sharp label on the product while a clip moves (needs opencv-python) |
 | `scripts/cutout.py` | Cuts the host out of a plain wall with real hair strands, and fills in cropped arms (needs scipy and opencv-python) |
@@ -119,7 +122,9 @@ Inside the files, "Section 1" to "Section 7" mean:
 | 4 | `references/recipe-rules.md` and one recipe | Every ad |
 | 5 | `references/compliance.md` | See stage 1 |
 | 6 | `references/budget.md` | Credits, plans, labor cost |
-| 7 | `references/qa.md` | Checking takes, fixing failures, pilot test |
+| 7 | `references/qa.md` | Checking takes, fixing failures, final check, pilot test |
+| Product | `references/product-consistency.md` | Any shot where the product is held, used or shown |
+| Research | `references/github-research.md` | Updating the skill: which public repos were read and what was taken or refused |
 
 ## Formats
 

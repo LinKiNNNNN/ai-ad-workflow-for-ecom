@@ -8,6 +8,7 @@ A Google Flow AI video workflow, packed as a Claude skill. It takes a video ad f
 - Writes prompts for Google Flow, starting from ones that worked on real ads
 - Checks every prompt against your script and against past mistakes
 - Checks finished clips: words, trim points, pauses, frames
+- Measures the product's true size in a picture, and checks that its size, shape and label hold through a clip
 - Replaces the voice while keeping the lips matched
 - Times captions and builds the CapCut project
 - Covers 31 ad formats, budgets, and US and EU ad rules
@@ -26,7 +27,7 @@ Learning is saved in files, so it happens where Claude can edit the installed sk
 
 Then say something like: "Here's my script. Plan the ad."
 
-The clip and voice tools need Python 3.10 or newer, ffmpeg, and `pip install numpy faster-whisper`. The CapCut tool is for CapCut on Windows.
+The clip and voice tools need Python 3.10 or newer, ffmpeg, and `pip install numpy faster-whisper opencv-python scipy`. The CapCut tool is for CapCut on Windows.
 
 ## Private information
 
