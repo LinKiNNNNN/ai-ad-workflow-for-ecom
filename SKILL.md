@@ -25,7 +25,7 @@ Take an ad from script to finished edit, and get better at it every time. Do as 
 | 6. Clips | Test the two hardest shots, then the rest | `references/browser.md` |
 | 7. Check | Words, trim points and frames for every clip | `references/qa.md` |
 | 8. Voice | Replace Flow's voice | `references/voice.md` |
-| 9. Edit | Build the CapCut project | `references/edit-capcut.md` |
+| 9. Edit | Simple UGC: `scripts/clean_cut.py`. Ads with cutaways: build the CapCut project | `references/edit-capcut.md` |
 | 10. Finish | Export settings, AI label, post captions to approve, costs | `references/budget.md`, `references/compliance.md` |
 | 11. Learn | Update the skill | `learning/how-to-learn.md` |
 
@@ -52,6 +52,7 @@ A client saying something looks off counts as a failure even when every check pa
 - **Change only what was asked.** Offer other ideas separately.
 - **Make one thing, show it, continue on a yes**, unless they say to queue everything.
 - **Get a yes to the exact credits before spending**, offer the free route first, and state the balance after. Announcing a cost is not a yes.
+- **Match the edit to the format.** Simple UGC means plain cuts and one steady frame, even when asked to be creative (L50).
 - **Short updates.** Say what is done, what is wrong, and what you recommend.
 - **Say what you couldn't check.** Claude can't hear audio, so ask the client to listen once.
 - **Respect a decision already made.** Raise a real risk once, clearly, then follow their choice if it is lawful and honest.
@@ -63,7 +64,7 @@ A client saying something looks off counts as a failure even when every check pa
 It compares every spoken line with the script and catches the mistakes already learned. Fix every ERROR. For a LOOK, decide and say why. Then check by eye:
 
 - One main action and one camera move
-- Product shots: the real product pasted in at true size, never drawn by the model. Fingers off the label, still or slow. For any opening, twisting or applying, the motion card from real footage
+- Product shots: started from an approved still made with a real product photo, size given in finger widths (L07), a grip a real person uses. Fingers off the label, still or slow. For any opening, twisting or applying, the motion card from real footage
 - Three attached references or fewer, or only the approved opening frame
 - @handles and voices only in Ingredients shots. Frames shots describe motion only, with no dialogue
 - Approved opening frame attached: short prompt, one action. No frame: full descriptions, because separate generations share no memory
@@ -98,12 +99,13 @@ All need Python. Clip and voice tools also need ffmpeg and faster-whisper. Run a
 | `scripts/learn.py` | Checks prompts, logs takes and ad results, shows progress, tests the skill, updates the GitHub folder |
 | `scripts/check_clip.py` | Compares a clip's words with the script, gives trim points and pauses, saves a sheet of frames |
 | `scripts/compare_voice.py` | Checks that a new voice still matches the lips |
-| `scripts/place_product.py` | Puts the real product into a hand at its true size, so the model never draws it (needs opencv-python) |
+| `scripts/place_product.py` | Pastes the real product into a hand at its true size: 3D ads, or when the second still is wrong (needs opencv-python) |
 | `scripts/product_check.py` | Measures the product's true size in a still, and sweeps a clip for changes in size, shape or label (needs opencv-python) |
 | `scripts/color_check.py` | Finds cutaways that are too warm, bright or strong beside the presenter (needs opencv-python) |
 | `scripts/fixlabel.py` | Lays the real product label over a generated picture (needs opencv-python) |
 | `scripts/labellock.py` | Keeps the sharp label on the product while a clip moves (needs opencv-python) |
 | `scripts/cutout.py` | Cuts the host out of a plain wall with real hair strands, and fills in cropped arms (needs scipy and opencv-python) |
+| `scripts/clean_cut.py` | Cuts a simple UGC video without CapCut, shortens pauses invisibly, puts the new voice on with a room echo, and checks lips, frames and color (needs scipy and opencv-python) |
 | `scripts/captions.py` | Times word-by-word captions with the script's exact words |
 | `scripts/capcut.py` | Lists, inspects, builds and adjusts CapCut projects |
 
@@ -129,11 +131,12 @@ Inside the files, "Section 1" to "Section 7" mean:
 
 ## Formats
 
-Formats 30 and 31 were made for real and are the safest start. The others are research-based and not yet proven in Flow: say so once, and test two shots before spending more. When one is proven, update its recipe.
+Formats 19, 30 and 31 were made for real and are the safest start. The others are research-based and not yet proven in Flow: say so once, and test two shots before spending more. When one is proven, update its recipe.
 
 | Format | Recipe |
 |---|---|
 | **UGC host over B-roll (proven)** | `references/recipes/30-ugc-host-over-b-roll.md` |
+| **UGC creator talking to their phone (proven)** | `references/recipes/19-ugc-creator-testimonial.md` |
 | **3D character story (proven)** | `references/recipes/31-3d-character-story.md` |
 | Body part as character | `references/recipes/01-body-part-as-character.md` |
 | Pixar-style problem animation (3D characters act out a pain point) | `references/recipes/02-pixar-style-problem-animation.md` |
@@ -153,7 +156,6 @@ Formats 30 and 31 were made for real and are the safest start. The others are re
 | Notebook, doodle and whiteboard | `references/recipes/16-notebook-doodle-and-whiteboard.md` |
 | Text pages and text-message stories | `references/recipes/17-text-pages-and-text-message-stories.md` |
 | Object animation and talking products | `references/recipes/18-object-animation-and-talking-products.md` |
-| UGC creator testimonial | `references/recipes/19-ugc-creator-testimonial.md` |
 | Product demo | `references/recipes/20-product-demo.md` |
 | Cinematic hero product spot | `references/recipes/21-cinematic-hero-product-spot.md` |
 | Unboxing and ASMR | `references/recipes/22-unboxing-and-asmr.md` |

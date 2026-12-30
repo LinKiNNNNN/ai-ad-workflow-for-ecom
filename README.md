@@ -10,6 +10,7 @@ A Google Flow AI video workflow, packed as a Claude skill. It takes a video ad f
 - Checks finished clips: words, trim points, pauses, frames
 - Puts the real product into a presenter's hand at its true size, and checks that its size, shape and label hold through a clip
 - Replaces the voice while keeping the lips matched
+- Cuts a simple UGC video without CapCut, and checks lips, frames and color
 - Times captions and builds the CapCut project
 - Covers 31 ad formats, budgets, and US and EU ad rules
 
@@ -35,7 +36,7 @@ Brand details, the take log and ad results are kept in `~/.claude/google-flow-ad
 
 ## Status
 
-Two ads finished with this workflow in December 2026: a realistic host over B-roll, and a 3D character story. The other formats come from research and are marked as unproven. Nothing here is legal advice.
+Three formats finished for real with this workflow in December 2026: a realistic host over B-roll, 3D character stories, and simple UGC videos. The other formats come from research and are marked as unproven. Nothing here is legal advice.
 
 Not affiliated with Google, ElevenLabs or CapCut.
 
