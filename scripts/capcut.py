@@ -11,13 +11,13 @@ Close CapCut completely first. Every change saves a backup in ~/.claude/google-f
 The template must be one of the user's own projects with a video, a caption and an audio track; its objects are
 copied so the new project matches the installed CapCut version. build never overwrites a project.
 
-edit.json: {"shots": [{"file": "a.mp4", "in": 0.2, "len": 2.6, "zoom": 1.0, "volume": 0}],
+edit.json: {"fps": 24, "shots": [{"file": "a.mp4", "in": 0.2, "len": 2.6, "zoom": 1.0, "volume": 0}],
             "overlays": [{"file": "b.png", "at": 4.0, "len": 1.2, "scale": 1, "x": 0.5, "y": 0.5}],
             "voice": "voice.wav", "sfx": "sfx.wav", "music": "music.wav", "music_db": -21, "music_fade": 2,
             "captions": "captions.json", "caption_size": 17, "caption_big": 22, "caption_color": "E46A34", "caption_y": 0.706,
             "caption_base": "FFFFFF", "caption_stroke": "1E1208", "caption_font": "C:/Windows/Fonts/x.ttf"}   (last three optional;
             a "color" on a caption in captions.json wins, for one colour per speaker)
-Times are seconds. x and y are the centre as a share of the frame from the top left.
+Times are seconds. fps is 30 if left out; use 24 for clips straight from Flow. x and y are the centre as a share of the frame from the top left.
 """
 import argparse, copy, datetime, json, os, shutil, subprocess, sys, time, uuid
 from pathlib import Path
@@ -28,8 +28,9 @@ ROOT = Path(os.environ.get("CAPCUT_PROJECTS") or os.path.expandvars(r"%LOCALAPPD
 DATA = Path(os.environ.get("GFA_DATA") or Path.home() / ".claude" / "google-flow-ads-data")
 MAIN = ("draft_content.json", "draft_content.json.bak", "template-2.tmp")
 uid = lambda: str(uuid.uuid4()).upper()
-us = lambda f: round(f) * 1000000 // 30
-fr = lambda t: round(t * 30)
+FPS = 30
+us = lambda f: round(f) * 1000000 // FPS
+fr = lambda t: round(t * FPS)
 
 
 def running():
@@ -156,7 +157,9 @@ def media_prefix(I, seg):
 
 def cmd_build(a):
     closed()
+    global FPS
     e = load(Path(a.edit))
+    FPS = int(e.get("fps", 30))
     base = Path(a.edit).resolve().parent
     here = lambda f: (base / f) if not Path(f).is_absolute() else Path(f)
     D = ROOT / a.name
@@ -216,7 +219,7 @@ def cmd_build(a):
     pos = 0.0
     for s in e["shots"]:
         f0, f1 = fr(pos), fr(pos + s["len"])
-        main_t["segments"].append(vis({**s, "len": (f1 - f0) / 30}, f0, 0))
+        main_t["segments"].append(vis({**s, "len": (f1 - f0) / FPS}, f0, 0))
         pos += s["len"]
     tot = us(fr(pos))
     out["tracks"] = [main_t]
@@ -240,7 +243,7 @@ def cmd_build(a):
             out["tracks"].append(sound(out, I, at, aseg, kind.title() + " - " + Path(fn).stem, path, L, e.get(f"{kind}_db", -21 if kind == "music" else 0), e.get("music_fade", 2) if kind == "music" else 0))
     now = int(time.time() * 1e6)
     did = uid()
-    out.update(id=uid(), duration=tot, time_marks=None, cover=None, keyframe_graph_list=[], relationships=[], group_container=None)
+    out.update(id=uid(), fps=float(FPS), duration=tot, time_marks=None, cover=None, keyframe_graph_list=[], relationships=[], group_container=None)
     out["keyframes"] = {k: [] if isinstance(v, list) else v for k, v in out["keyframes"].items()}
     txt = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
     for f in ("draft_content.json", "draft_info.json"):
