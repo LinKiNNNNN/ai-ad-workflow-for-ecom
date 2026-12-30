@@ -2,21 +2,21 @@
 
 Read this whenever a product is held, used or shown. Researched 29 December 2026 from Google's pages, public GitHub skills and this skill's own takes. **Own** = seen in our takes. **Tested elsewhere** = a source reports running it. **Trial** = sensible, not yet proven here.
 
-No source had a tested way to keep a small product the same size in close, medium and wide shots. So size is set in the still, measured, and never left to the video model.
+Size is set in the still, checked, and never left to the video model.
 
 ## The method
 
 1. **Build a product kit once** (below).
-2. **Make the presenter still with an EMPTY open hand**, palm toward the lens, in Nano Banana 3. Same face and room for every shot.
-3. **Lay the real product on it** with `scripts/place_product.py`, sized from the width of her palm. The model never draws the product, so size and label are right by default. (Own)
-4. **Close the hand with one edit**: thumb over the plain base, fingers behind. Then measure with `scripts/product_check.py --product`. Size held in our test, the small print did not, so always finish with `scripts/fixlabel.py`, using the picture the product was pasted from. (Own)
-5. **Make each shot size as its own still** from the same empty-hand picture. Never ask the video model to zoom from wide to close. (Trial)
-6. **Animate from that still**, 3 to 5 s, one small action. Silent: Frames, start frame. Talking: Ingredients with only the approved still. (Own)
-7. **Sweep the whole clip** with `scripts/product_check.py`, not just the first and last frame. One team's defect at 11.0 s was missed by looking at one frame per shot ([Scenario](https://github.com/scenario-labs/skills/blob/HEAD/skills/scenario-consistency/SKILL.md)). (Tested elsewhere)
-8. **Fix the label** where needed: `scripts/fixlabel.py` on a still, `scripts/labellock.py` on a clip where the product is held still. (Own)
-9. **Cut in real footage** for the twist, the label close-up, the balm on skin and any result.
+2. **Real-looking people: attach the real photo.** Use P15 in `learning/proven-prompts.md`: presenter picture, one straight sharp product photo, label lines in order, size in finger widths. (Own: five pictures, seven clips)
+3. **3D ads, or a second try that is still wrong: paste it.** Make the still with an empty hand, lay the real product on with `scripts/place_product.py`, close the hand with one edit, then lay the label back with `scripts/fixlabel.py`. (Own)
+4. **Check the still:** compare the product with the width of four fingers, or run `scripts/product_check.py --product`. Over 10% off: fix it before animating.
+5. **Make each shot size as its own still.** Never ask the video model to zoom from wide to close.
+6. **Animate from that still**, one small action. Talking: P17, Ingredients with only the approved still. Silent: Frames, start frame. (Own)
+7. **Sweep the whole clip** with `scripts/product_check.py`, not just the first and last frame.
+8. **Label drifted in a clip:** `scripts/labellock.py`, only where the product is held still. (Own)
+9. **Cut in real footage** for any result, and for a move the model gets wrong.
 
-**What no longer counts as a method** (tested 29 December 2026): asking for the right size in words, asking an edit to shrink the product, and asking the model to repair the picture around a smaller product. The last one kept the width but stretched the cap upward to reach her fingertips.
+**What does not work:** centimetres alone, a share of the picture, a percentage, or asking an edit to shrink the product.
 
 ## Learn the product's moves from real footage first
 
@@ -73,8 +73,8 @@ Share of the frame = product height divided by the real height the frame shows, 
 | Waist up | about 90 cm | 9% | Colors and shape only |
 | Full body | about 190 cm | 4% | Don't rely on it being recognised |
 
-- Describe size against the hand that holds it, not in centimetres alone: how many fingers it covers, and what shows above and below the hand.
-- Hold it beside the face or chest, not pushed at the lens. A push toward the lens really does make it bigger, so it looks like a size error in the next cut.
+- Describe size against the hand that holds it, in finger widths.
+- Reaching a little toward the lens is fine and keeps the label sharp, because the hand grows with it. Keep that distance the same through the clip; a push toward the lens looks like a size error.
 - To check a still, draw one line along the product and one along the holding hand:
   `python scripts/product_check.py still.jpg --product x1,y1,x2,y2 --cm 8 --guide x1,y1,x2,y2=8.5`
   Use a length on the same hand that you know, such as the width across four fingers. Over 10% off: scale it before animating.
@@ -101,27 +101,11 @@ Then place the product where people really hold it: over the fingers, base level
 Change only her thumb and fingertips so she is really holding the product. Her thumb folds across the front of the clear bottom band and presses it gently against her fingers. Her four fingers stay behind the product and curl forward very slightly. The thumb covers only the clear band, never the label. The product does not change at all: same small size, same place, same height and width, same clear cap, same label. Her fingertips still reach well above the top of the cap. Add soft natural contact shadows. Keep her face, hair, hand size, clothes, room, light and framing exactly the same. Do not add or change any text.
 ```
 
-**Next framing, from the empty-hand master.** Then place the product again at its true size for that framing. Always go back to the master, not to the last edit: long chains soften detail. (Trial)
-
-```text
-Make a new picture from the attached one. Keep the same woman, clothes, room and light. Her hand is empty. Change only the framing: [HAND CLOSE-UP / WAIST UP / SEATED, HAND NEAR HER HEEL]. Vertical 9:16, no objects in her hand, no text.
-```
-
-**Clip, product held (Omni).** (Trial for realistic people; the same approach, not these exact words, held in five 3D clips)
-
-```text
-No subtitles, no captions, no on-screen text.
-One continuous 4-second vertical 9:16 shot, real phone video, daylight from a window.
-Begin exactly on the attached picture and keep its framing, light, woman and product.
-She holds the product still beside her chin, label facing the lens, and tilts her head slightly. Her hand stays the same distance from the lens and her fingers do not move on the product.
-Camera locked off. Nobody speaks, mouth stays closed.
-SFX: none. Ambient: quiet room. Music: none.
-No cuts. The product keeps the same shape, size and label from the first frame to the last. Nothing new appears.
-```
+**Clip with the product held:** P17 when she talks, P14 when she is silent.
 
 ## Hands and camera
 
-- Fingers hold the plain base or the back, never across the label. Once something covers the label, the model redraws it afterwards, so cut before that.
+- Choose the grip a real person uses, usually light fingertips at the sides, like a lip balm. Not a flat open palm and not a fist (L41). Fingers never cross the label. Once something covers the label, the model redraws it afterwards, so cut before that.
 - Give it weight: the hand settles, then stops. A product that starts and stops without effort looks like it floats.
 - Camera, safest first: locked, slow push-in, small slide, 15 degree arc. Move up one step only when the step below held. No spins, whips or fast zooms with a labelled product.
 - Never ask for a readable label, two hands working and a talking face in one shot. Split it.
@@ -136,9 +120,9 @@ Make the product still at each size the ad needs: hand close-up, chest up, apply
 |---|---|
 | Held still, small head movement | Generate |
 | Raised slowly into frame | Generate, at most a 10 to 25 degree turn |
-| Glide on skin | Real footage first. If generated: start picture with contact already made, stick on its side, one short slow stroke |
+| Glide on skin | Real footage first. If generated: start picture with contact already made, stick on its side, "slides sideways along the heel, like a glue stick on paper" |
 | Cap coming off | Real footage first. If generated: start picture with fingers already on the cap, prompt below |
-| Twisting up | Real footage first. If generated: start picture with both hands in place, 5 to 7 mm of rise in 4 s |
+| Twisting up | P18, after studying real footage. Start picture with both hands in place, 5 to 7 mm of rise in 4 s |
 | Fingers crossing the label, fast turns, walking while handling it | Avoid. Do one or the other |
 
 A generated clip may show how to hold or place the product. It may not show a result.
@@ -152,12 +136,7 @@ Begin exactly on the attached picture. One hand holds the product still by its l
 Camera locked off. SFX: a soft plastic pop. Ambient: quiet room. Music: none. Nobody speaks. No cuts. The product keeps the same shape, size and label from first frame to last.
 ```
 
-```text
-No subtitles, no captions, no on-screen text.
-One continuous 4-second vertical 9:16 shot, real phone video, close on two hands, daylight.
-Begin exactly on the attached picture. One hand holds the product still by its sides. The fingers of the other hand turn only the clear bottom band in short turns, let go, and grip it again. The balm rises slowly and straight up by less than a fingertip and does not spin. The label stays still and faces the lens.
-Camera locked off. SFX: faint clicks. Ambient: quiet room. Music: none. Nobody speaks. No cuts. The product keeps the same shape, size and label from first frame to last.
-```
+Twist: use P18.
 
 ```text
 No subtitles, no captions, no on-screen text.
@@ -168,7 +147,7 @@ Camera locked off. SFX: none. Ambient: quiet room. Music: none. Nobody speaks. N
 
 ## When a clip comes back wrong
 
-1. Size, shape or label wrong in the still: paste the real product again with `scripts/place_product.py`, free. Never hope the clip corrects it.
+1. Size, shape or label wrong in the still: fix the still first (L07), free. Never hope the clip corrects it.
 2. Good clip, wrong product: one edit turn, naming what stays, then "Replace the product with the one in the attached picture, present from the very first frame. Keep everything else the same." Costs normal credits. (Trial)
 3. Label only: `scripts/labellock.py`, free.
 4. Two failed takes: use the still with a slow zoom, or real footage.

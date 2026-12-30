@@ -7,8 +7,9 @@ Use these before the estimates below. Update this table at the end of every ad.
 | UGC host over B-roll, Dec 2026 | 53 s | 19 | 318 | 54 | 6.0 |
 | 3D character story, Dec 2026 | 47 s | 22 | 252, plus 128 CapCut credits | 45 | 5.3 |
 | 3D husband and wife skit, Dec 2026 | 46.5 s | 22 | 234 | 66 | 5.0 |
+| Five simple UGC videos, Dec 2026 | 137 s in all | 32 | 543 | 12 | 4.0 |
 
-Pictures cost 0. Voice replacement took roughly 900 to 1,900 ElevenLabs credits per ad. Plan about 6 credits per finished second at 720p, with approved stills first and no 360p drafts. Credit packs were $5 for 500, or 1 cent each, as reported by the user in December 2026.
+Pictures cost 0. Voice replacement took roughly 900 to 1,900 ElevenLabs credits per ad. Plan about 4 credits per finished second for simple UGC and 6 for ads with cutaways, at 720p, with approved stills first and no 360p drafts. Credit packs were $5 for 500, or 1 cent each, as reported by the user in December 2026.
 
 ## 6. A 30-second spot costs 340 to 2,500 credits, but labor is the real cost
 

@@ -1,4 +1,19 @@
-# Editing in CapCut
+# Editing
+
+**Pick the kind of edit first.** Pace, zooms and transitions below are for ads with cutaways. A simple UGC video uses the next section and nothing else.
+
+## Simple UGC video
+
+1. Check every take: words, repeats, and lips that move without sound (`scripts/check_clip.py`, then the frames).
+2. List the clips in script order in `plan.json`, each as a whole take at natural speed. Trim only the silence at the start and end.
+3. For a pause over about 0.7 s run `python scripts/clean_cut.py joins clip.mp4` and use the frames it suggests. No match: leave the pause.
+4. `clean_cut.py build plan.json cut.mp4`, look at the frames on both sides of every cut and skip.
+5. Voice as in `references/voice.md`, then `clean_cut.py finish` and `clean_cut.py check`.
+6. Deliver that render. It keeps the clips' own 24 fps and colors. Use CapCut only for what it adds, such as captions or lip sync.
+
+One steady frame, plain cuts at line ends, no zooms, whips, warps or effects (L50). A before/after photo goes in a small still box, not a moving one. Match the room: no music unless asked.
+
+## CapCut
 
 The scripts do the assembly; the client watches, listens and exports. Tested on CapCut 10.1 for Windows. On a Mac or without CapCut, hand over the same edit list to follow by hand.
 
@@ -16,6 +31,9 @@ The scripts do the assembly; the client watches, listens and exports. Tested on 
 - The builder's output opened and played correctly in CapCut 10.1 (ad 3: 22 shots, 85 captions, 5 overlays, 3 sound tracks).
 - Caption starts can land up to 0.4 s before the word, over the previous shot. Move each group's start to where the voice begins and never before its own shot.
 - Close CapCut fully before changing a file. It can take 40 s to quit. If it is open, ask the user to save and close it. If it still runs in the background after they closed it, ask before ending it; never force it on your own.
+- Set `"fps": 24` in `edit.json` when the clips are 24 fps. The default is 30, which repeats frames.
+- CapCut exported darker, stronger colors than the files in two jobs, cause unknown. Check every export (L35).
+- CapCut Pro tools such as lip sync cost credits. Say the price first and never buy more.
 - The scripts back up first and update every copy of the project that CapCut keeps. Editing one copy alone gets undone.
 - CapCut locks clips made with its own AI tools. They only work inside that project, so don't delete or move them.
 - Cutouts (background removed): CapCut's Remove background, Auto, is quickest. When hair or arms must look clean on a plain wall, use `python scripts/cutout.py host.mp4 host.mov --body wide.mp4@2.2`. It keeps loose hair strands and fills in arms the clip cropped. Its files are 1120 px wide, so multiply the old scale by 1120/720 and keep the position. Allow 1 to 3 minutes per 100 frames, and run one clip at a time if memory is short.
@@ -41,7 +59,7 @@ The scripts do the assembly; the client watches, listens and exports. Tested on 
 - Choose one kind per moment, not a different one at every cut. In ad 3: quick pans between fast question-and-answer shots, soft dissolves of 8 to 10 frames when time passes, plain cuts for the rest, and a slow push on every shot.
 - A cut works best on movement, or when both sides share the same angle, light and color.
 
-## Pace
+## Pace, for ads with cutaways
 
 A finished ad of 47 to 53 s had 19 to 30 shots, each 1 to 4 s. No single view should hold for more than about 5 s without a punch-in. Start on movement in the first frame.
 
@@ -55,6 +73,6 @@ A finished ad of 47 to 53 s had 19 to 30 shots, each 1 to 4 s. No single view sh
 
 ## Export settings to give the client
 
-1080p, higher bitrate, H.264, MP4, 30 fps, SDR Rec.709. No AI upscale or smooth motion. 2K and 4K add nothing when the clips are 720p.
+1080p, higher bitrate, H.264, MP4, SDR Rec.709, at the project's frame rate (24 for clips straight from Flow, 30 for mixed footage). No AI upscale or smooth motion. 2K and 4K add nothing when the clips are 720p.
 
 Leave the export to the client unless they ask.

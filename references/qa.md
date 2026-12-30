@@ -16,6 +16,7 @@ Quality is the strongest trust lever available: NIQ found low-quality AI visuals
 | Hands | Correct fingers, believable grip, label not occluded |
 | Text | No subtitles, pseudo-letters, signs or watermarks |
 | Speech | Right mouth for each line, every word complete, nothing cut mid-word |
+| Lips | No mouthing of words that are not in the sound, in every pause; nothing said twice |
 | Voice | Same voice as the previous clip; listen at every join |
 | Sound bed | No unrequested music or laugh track; SFX land on actions |
 | Physics | No melting, multiplying figures or liquids passing through the product |
@@ -52,7 +53,8 @@ Run this on the exported file, not the preview. At most three rounds, to protect
 1. **Every cut:** look about 1.5 s either side for a flash, jump, frozen picture, hidden caption or audio click. Also the first and last 2 s. A frozen face over 0.2 s is a fault.
 2. **Hook alone:** judge the first 3 s as its own pass or fail.
 3. **Fresh eyes:** whoever made the ad misses its faults. Give a reviewer that hasn't seen the work only the video, the approved script and the client's own words, never your reasons. Ask for faults with times, ranked, then the three best fixes. On the next version, mark each fault FIXED, PARTLY or STILL PRESENT and end with SHIP or ONE MORE PASS. In Claude Code a new agent can do this; it uses extra tokens, so offer it for the final cut only. Idea from [motion-video-kit](https://github.com/echris6/motion-video-kit/blob/HEAD/business-motion-film/references/critic-prompts.md) (MIT).
-4. **Sound survived:** check in the export that each effect can be heard and the end card is not much quieter than the speech.
+4. **Colors and frames survived:** `python scripts/clean_cut.py check export.mp4 cut.mp4`. Do it on the export, because CapCut changed the colors of finished files twice (L35).
+5. **Sound survived:** check in the export that each effect can be heard and the end card is not much quieter than the speech.
 
 ### Pilot gate: how a recipe becomes an SOP
 
