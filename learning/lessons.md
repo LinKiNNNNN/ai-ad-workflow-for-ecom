@@ -56,21 +56,22 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **Status:** proven
 - **Learned:** 2026-12-24, ad 2
 
-### L07. The product comes out the wrong size, stretched, or with wrong letters
+### L07. The product comes out too big, stretched, or with wrong letters
 - **Cause tags:** `product-size`, `product-shape`, `label-warped`
-- **What went wrong:** A small stick was drawn as big as a hand in three ads. Asked to shrink it to 70 percent, the model changed nothing. Copying the grip from a real photo helped but left it 20 to 30 percent too big. Repairing the picture around a smaller pasted stick stretched the cap up to her fingertips.
-- **Why:** The model has no idea of real size. It fits the product to the hand, so any gap gets filled with more product.
-- **Do this:** Never let the model draw the product. Make the still with an empty open hand, then lay the real product on with `scripts/place_product.py`, sized from her palm. One edit may then close her thumb under the base. Measure again, and lay the label back on with `scripts/fixlabel.py`, because that edit scrambles the small print. In the clip keep it still or rising slowly, and check it with `scripts/product_check.py`. Method in `references/product-consistency.md`.
-- **Status:** proven for the still by measuring it (client not asked yet), trial for a realistic clip
-- **Learned:** 2026-12-29, five free tries on one picture. Replaces the older advice to describe the size, shrink by percent, or repair around a cut-out
+- **What went wrong:** A small stick was drawn as big as a hand in four ads. Asking for a share of the picture, a percentage or centimetres alone did not fix it. Small label print came out as nonsense.
+- **Why:** The model has no idea of real size, so it fits the product to the hand. It redraws small letters when they are small in the picture.
+- **Do this:** Use P15. Attach the approved presenter and one straight, sharp product photo. List the label's lines in order. Give size only against her fingers: "as wide as two of her fingers side by side, about as tall as her middle finger, her hand is clearly much bigger than it". Let the hand reach a little toward the lens, so hand and label grow together. Before showing it, compare the product with the width of four fingers.
+- **If the second try is still wrong:** paste the real product into an empty hand with `scripts/place_product.py`, and lay the label back with `scripts/fixlabel.py`. In a moving clip `scripts/labellock.py` can hold the label; stop it before the product drops, turns far or goes behind something, because the pasted label lags there.
+- **Status:** proven for real-looking people: five holding pictures and seven clips, no product complaint on the finished videos. Pasting is proven for 3D ads
+- **Learned:** 2026-12-30, five UGC videos. Replaces pasting as the first choice for real-looking people
 
-### L41. Product moves were guessed, not seen
+### L41. The grip or the movement was guessed, not seen
 - **Cause tags:** `product-mechanics`
-- **What went wrong:** Notes said the cap was ringed. Real footage showed a smooth cap over a ringed neck, a cap that pulls off without turning, and balm that rises only 5 to 7 mm in 4 seconds.
-- **Why:** The notes came from still pictures of the closed product.
-- **Do this:** Before prompting any opening, twisting or applying shot, study one slow real take of each move and write a motion card. One move per clip, started from a real frame.
-- **Status:** trial
-- **Learned:** 2026-12-29, five client videos
+- **What went wrong:** Notes said the cap was ringed; real footage showed a smooth cap that pulls off. An open flat palm looked unnatural. A hand "wrapped like a fist" was called a sword grip, and the stick only pressed the heel and never rubbed it.
+- **Why:** Moves came from still pictures of the closed product, and the grip was chosen to fix the size.
+- **Do this:** Study one slow real take of each move and write a motion card. Choose the grip a real person would use: "lightly with the fingertips, like a lip balm, a little air between stick and palm", tilted for use. Fix size with L07, not with the grip. For applying, say "slides sideways along the heel, like a glue stick on paper", and don't also say that the hand stays the same. One move per clip, started from a picture of that move.
+- **Status:** proven for the twist and the fingertip grip (one clip each), trial for other moves
+- **Learned:** 2026-12-30, five client videos and five UGC videos, 1 paid retake
 
 ### L08. An on-screen face seems to say the voiceover
 - **Cause tags:** `mouth-moves`, `wrong-speaker`
@@ -119,23 +120,6 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **Do this:** Follow the "One-shot picture recipe" in `learning/proven-prompts.md`. One approved anchor shot per camera angle, then edits of it in the same chat. After one failure, find the cause and change the prompt. Never send the same prompt a second time.
 - **Status:** proven
 - **Learned:** 2026-12-24, ad 3
-
-### L40. Polish words make a real person look plastic
-- **Cause tags:** `plastic-skin`
-- **What went wrong:** Research warning from public prompt guides, not yet seen in our own takes.
-- **Why:** Words such as photorealistic, 8K and flawless likely point to retouched studio pictures.
-- **Do this:** Say how it was filmed and where the skin detail is, as in `references/recipes/19-ugc-creator-testimonial.md`.
-- **Status:** trial
-- **Learned:** 2026-12-29, GitHub research
-
-### L30. Small label print is scrambled even when the big words are right
-- **Cause tags:** `label-warped`
-- **What went wrong:** Three good product shots had nonsense in the small lines.
-- **Why:** The model redraws small letters.
-- **Do this:** Don't regenerate. Lay the real label over the picture with `scripts/fixlabel.py`, free. Do it on every product shot before showing it, and keep one clean, front-on label picture in the brand file.
-- **In a moving clip:** `scripts/labellock.py` tracks the label and pastes the sharp one over it. Use it where the product is held still. Stop it (the `paste` argument, in seconds) before the product drops, turns far or goes behind something: on a fast drop into a pocket the pasted label lagged and slid over the rim, and the client saw it. It fades out over 4 frames. Look at every frame around the stop.
-- **Status:** proven
-- **Learned:** 2026-12-24, ad 3, three pictures and six clips fixed
 
 ### L31. Someone in the scene is missing from the background
 - **Cause tags:** `missing-person`
@@ -222,15 +206,23 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **Status:** proven
 - **Learned:** 2026-12-24, ad 3, 1 retake
 
-### L28. The voice says a phrase twice
-- **Cause tags:** `repeated-words`, `wrong-words`
-- **What went wrong:** One take repeated three words mid-line. Another added a small "ah".
-- **Why:** The model fills spare time in the clip.
-- **Do this:** Run `scripts/check_clip.py` on every talking take. It compares the words with the script. Cut the repeat under a cutaway if it can be hidden; retake only a full-screen line.
+### L28. The voice or the lips repeat words
+- **Cause tags:** `repeated-words`, `wrong-words`, `mute-lips`
+- **What went wrong:** Three takes said words twice, such as "you have 90 days, 90 days to get your money back". In one edit the repeat was removed from the sound only, so his lips moved in silence and the client said the video goes mute.
+- **Why:** The line was shorter than the clip, so the model filled the time.
+- **Do this:** Compare the words of every talking take with the script before editing (`scripts/check_clip.py`). A repeat can be cut for free: remove sound AND picture together, starting and stopping where mouth, hand and product match. Then look at the lips in every pause of the finished video. Retake only if no frames match.
 - **Status:** proven for the free fix
-- **Learned:** 2026-12-23, both ads
+- **Learned:** 2026-12-30, two ads and five UGC videos
 
 ## Edit
+
+### L51. A new voice that doesn't fit the lips or the room
+- **Cause tags:** `lip-sync-edit`, `voice-too-clean`
+- **What went wrong:** A fresh read of the script ran faster than the mouth, and the lips looked wrong. The replacement voices also sounded too crisp for a phone in a bedroom.
+- **Why:** The picture was cut to a voice with another rhythm. Studio sound has no room in it.
+- **Do this:** Cut the picture first, then run the clips' own speech through Voice Changer in one go, so the new voice keeps the timing. Add a light echo that fits the room. Let the client choose each voice from its preview before anything is generated. Steps in `references/voice.md`.
+- **Status:** proven for timing, measured within about 30 ms on five videos
+- **Learned:** 2026-12-30, five UGC videos
 
 ### L21. Music too loud, or a hard switch between two songs
 - **Cause tags:** `music-loud`, `music-switch`
@@ -248,6 +240,14 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **Status:** proven
 - **Learned:** 2026-12-24, ad 2
 
+### L50. Punch-ins, whips and warps ruined a simple UGC video
+- **Cause tags:** `ugc-overedited`, `hard-cut`
+- **What went wrong:** Three edits were rejected in a row: jumpy cuts, then warped joins, then punch-ins that went "up and down like a heartbeat".
+- **Why:** The ad-pace rules were used on a video that should look like someone's phone. "Get creative" was read as a request for effects.
+- **Do this:** For UGC keep one steady frame from start to end. Play each clip as a whole take at its natural speed, and cut only where a line ends. No zooms, whips, warps, morphs, speed changes or light effects. Shorten long pauses only where the frames match. Build it with `scripts/clean_cut.py`. If the client asks for more, show it on one video first.
+- **Status:** proven: after this version the client only asked for one fault to be fixed
+- **Learned:** 2026-12-30, five UGC videos, three rejected edits
+
 ### L23. Zooms do nothing in CapCut
 - **Cause tags:** `capcut-file`
 - **What went wrong:** Slow zooms written into the project file did not move.
@@ -256,13 +256,13 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **Status:** proven
 - **Learned:** 2026-12-24, ad 2, CapCut 10.1
 
-### L24. Clips sag in the middle
+### L24. Clips sag, or have silent gaps
 - **Cause tags:** `pacing`
-- **What went wrong:** The first cut ran 54.7 s. The finished one ran 47.5 s with the same words.
-- **Why:** Dead air was left around lines, and the product shot was held for 4.2 s.
-- **Do this:** Time each shot to its line, cut silence over about 0.25 s, and punch in when a shot passes 3 to 4 s.
+- **What went wrong:** A first cut ran 54.7 s and the finished one 47.5 s with the same words. UGC clips began speaking 0.15 to 1 s in, and some paused over 1 s between sentences.
+- **Why:** The model spreads a short line over the whole clip, and dead air was left around lines.
+- **Do this:** In the prompt add how the line is said, plus "starts speaking at the very first moment of the shot and leaves no long silent gaps". It helps but doesn't remove the gaps, so cut them. Ads with cutaways: cut silence over about 0.25 s and punch in when a shot passes 3 to 4 s. Simple UGC: follow L50 and only shorten pauses over about 0.7 s, where `scripts/clean_cut.py joins` finds matching frames.
 - **Status:** proven
-- **Learned:** 2026-12-24, ad 2
+- **Learned:** 2026-12-30, ad 2 and five UGC videos
 
 ### L25. A new caption font looks smaller at the same size
 - **Cause tags:** `caption-style`
@@ -310,14 +310,13 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **Status:** proven
 - **Learned:** 2026-12-26, male doctor ad
 
-### L35. Product stills look pasted on and too orange in CapCut
-
-- **Cause tags:** `edit`
-- **What went wrong:** Three sticks pasted on an empty table looked like a cutout, and the client called the color too saturated twice.
-- **Why:** There was no real contact light. CapCut also drew the project's pictures darker and stronger in color than the files, in the preview and the export.
-- **Do this:** Use one real product photo of the whole group and extend its plain wall to 9:16. For a pop-up, make the clear plastic see-through. Compare the picture file with the CapCut frame, and correct the picture for the shift before showing it.
-- **Status:** proven
-- **Learned:** 2026-12-26, male doctor ad
+### L35. Colors change or the stills look pasted on in CapCut
+- **Cause tags:** `edit`, `export-color`
+- **What went wrong:** CapCut exports came out about 20% darker and stronger in color than the files, in two jobs. Three sticks pasted on an empty table looked like a cutout.
+- **Why:** Not known. The project had no filter, effect or adjustment, and both files carried the same color tags. The cutout look came from a missing contact shadow.
+- **Do this:** Run `python scripts/clean_cut.py check export.mp4 cut.mp4` on every export. If a video needs nothing CapCut adds, deliver the direct render instead. Otherwise correct for the shift before showing it. For a group of products use one real photo and extend its wall to 9:16.
+- **Status:** proven for the direct render, cause still open
+- **Learned:** 2026-12-30, male doctor ad and five UGC videos
 
 ### L36. The corner host's hair and arms look badly cut out
 
@@ -363,3 +362,19 @@ What went wrong on real ads, why, and the fix. Read this before writing any prom
 - **Do this:** In a product hold, let only the eyes and smile move and leave the head and hand still. Use P14: the retake passed first time. Then run `labellock.py`, with the word `round` for a tube or stick that turns. It was rebuilt to work the movement out from the picture's edges instead of trying positions: about 4 times faster, and it follows a turn the older version missed. After a turn of more than about 20 degrees a thin strip of old print still shows at the side, so cut that second out.
 - **Status:** trial
 - **Learned:** 2026-12-29, first clip made from a true-size picture
+
+### L44. A talking video where the product never leaves the hand
+- **Cause tags:** `ugc-static-product`
+- **What went wrong:** The first plan had the presenter holding the product from the first frame to the last. The client said no real creator opens that way.
+- **Why:** Every clip started from one finished picture, which already had the product in it.
+- **Do this:** Make a picture set per presenter: A talking with empty hands, B holding the product, C using it or the skin close up. Start each clip from the picture its line needs and join them with plain cuts at line ends. The product comes in on the line that names it. Ask before planning cutaways to anything else.
+- **Status:** proven
+- **Learned:** 2026-12-30, five UGC videos. Replaces matching start and end pictures for hidden joins, which locked the camera and cost more planning
+
+### L45. Presenters look like AI, or all have the same face
+- **Cause tags:** `presenter-stiff`, `same-face`, `plastic-skin`
+- **What went wrong:** One presenter stared with a blank face and wore clothes that didn't suit her age. Then five presenters of different ages came out with the same face and nose.
+- **Why:** The prompts listed skin flaws or changed hair and room, but gave no nose, jaw, eyes, mouth or mood. The model filled the gaps with its usual face. Words such as photorealistic, 8K and flawless likely push toward plastic skin.
+- **Do this:** Use P16. Face first: background, face shape, nose, eyes, brows, mouth and teeth, skin marks. Then one mood that fits this person and this line, caught mid-word. Give each person another expression, head position, camera height, room and clothing color. Avoid a full grimace or shut eyes, because the clip starts on this picture; change only the expression with an edit if the face is right. Put a batch side by side and ask if they could be siblings. Ask the client who should be cast before making them.
+- **Status:** proven: the client approved the five faces and all five videos were made from them
+- **Learned:** 2026-12-30, five UGC presenters
