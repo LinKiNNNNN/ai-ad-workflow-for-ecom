@@ -30,6 +30,21 @@ Then say something like: "Here's my script. Plan the ad."
 
 The clip and voice tools need Python 3.10 or newer, ffmpeg, and `pip install numpy faster-whisper opencv-python scipy`. The CapCut tool is for CapCut on Windows.
 
+## Agents (optional, Claude Code only)
+
+The `agents` folder on GitHub holds six specialists that use this skill. Install the skill first, then copy the six `.md` files into `~/.claude/agents`. Ask for one by name, for example: "Script agent, check this script." If Claude can't find it, start a new session.
+
+| Agent | What it does |
+|---|---|
+| `ad-script` | Checks a script for claims, label, offer, ad rules and length, or writes hooks |
+| `ad-planner` | Turns a script or reference ad into a shot list with credits |
+| `ad-prompts` | Writes picture and clip prompts and runs the prompt check |
+| `ad-checker` | Reviews clips or a finished ad: keep, trim, free fix or retake |
+| `ad-editor` | Cuts a simple UGC video or builds the CapCut project |
+| `ad-learner` | Logs takes and feedback, and updates the lessons |
+
+None of them makes pictures, clips or voices. Those steps, and anything that costs credits, stay in the main chat, where you can say yes or no.
+
 ## Private information
 
 Brand details, the take log and ad results are kept in `~/.claude/google-flow-ads-data`, outside this folder. `python scripts/learn.py sync` refuses to export if it finds a private word, email address or key.
